@@ -1,0 +1,321 @@
+
+<div class="inventory-layout">
+
+    <!-- Encabezado -->
+    <header class="inventory-header">
+        <div class="inventory-header-content">
+            <div class="inventory-breadcrumb">
+                <a href="/commerce">Panel del comercio</a>
+                <span>/</span>
+                <span>Inventario</span>
+            </div>
+
+            <div class="inventory-heading">
+                <div>
+                    <span class="inventory-eyebrow">GESTIÓN DEL COMERCIO</span>
+                    <h1>Gestión de inventario</h1>
+                    <p>Administra tus categorías, productos, precios y existencias desde un solo lugar.</p>
+                </div>
+
+                <a href="/commerce" class="inventory-back-button">
+                    <span aria-hidden="true">←</span>
+                    Volver al panel
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="inventory-main">
+
+        <!-- Mensajes del sistema -->
+        <div id="inventoryMessage" class="alert d-none" role="alert"></div>
+
+        <!-- Selector de comercio -->
+        <section class="inventory-commerce-selector">
+            <div class="inventory-selector-icon" aria-hidden="true">
+                🏪
+            </div>
+
+            <div class="inventory-selector-information">
+                <label for="commerceSelector">Comercio seleccionado</label>
+                <p>Selecciona el establecimiento cuyo inventario deseas administrar.</p>
+            </div>
+
+            <div class="inventory-selector-control">
+                <select id="commerceSelector" class="form-select">
+                    <option value="">Cargando comercios...</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Categorías -->
+        <section class="inventory-section">
+
+            <div class="inventory-section-heading">
+                <div class="inventory-section-icon" aria-hidden="true">
+                    <span>▦</span>
+                </div>
+
+                <div>
+                    <span class="inventory-section-label">ORGANIZACIÓN</span>
+                    <h2>Categorías</h2>
+                    <p>Clasifica tus productos para mantener tu catálogo organizado.</p>
+                </div>
+            </div>
+
+            <div class="inventory-card">
+
+                <div class="inventory-card-heading">
+                    <div>
+                        <h3>Crear o editar categoría</h3>
+                        <p>Completa los datos para organizar tus productos.</p>
+                    </div>
+                </div>
+
+                <form id="categoryForm" class="inventory-form">
+
+                    <input type="hidden" id="categoryId">
+
+                    <div class="inventory-form-grid inventory-category-grid">
+
+                        <div class="inventory-field">
+                            <label for="categoryName">Nombre de la categoría</label>
+                            <input
+                                type="text"
+                                id="categoryName"
+                                class="form-control"
+                                placeholder="Ej. Hamburguesas"
+                                minlength="2"
+                                maxlength="80"
+                                required
+                            >
+                        </div>
+
+                        <div class="inventory-field">
+                            <label for="categoryDescription">Descripción</label>
+                            <input
+                                type="text"
+                                id="categoryDescription"
+                                class="form-control"
+                                placeholder="Descripción de la categoría"
+                                maxlength="250"
+                            >
+                        </div>
+
+                        <div class="inventory-field inventory-submit-field">
+                            <button
+                                type="submit"
+                                id="categorySubmit"
+                                class="inventory-primary-button"
+                            >
+                                Crear categoría
+                            </button>
+                        </div>
+
+                    </div>
+                </form>
+
+                <div class="inventory-table-heading">
+                    <div>
+                        <h3>Categorías registradas</h3>
+                        <p>Administra las categorías de tu comercio.</p>
+                    </div>
+                </div>
+
+                <div class="inventory-table-wrapper">
+                    <table class="table inventory-table">
+                        <thead>
+                            <tr>
+                                <th>Categoría</th>
+                                <th>Descripción</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="categoriesTableBody">
+                            <tr>
+                                <td colspan="3" class="text-center text-muted">
+                                    Selecciona tu comercio para consultar las categorías.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Productos -->
+        <section class="inventory-section">
+
+            <div class="inventory-section-heading">
+                <div class="inventory-section-icon" aria-hidden="true">
+                    <span>▣</span>
+                </div>
+
+                <div>
+                    <span class="inventory-section-label">CATÁLOGO</span>
+                    <h2>Productos</h2>
+                    <p>Registra tus productos y mantén actualizados sus precios y existencias.</p>
+                </div>
+            </div>
+
+            <div class="inventory-card">
+
+                <div class="inventory-card-heading">
+                    <div>
+                        <h3>Información del producto</h3>
+                        <p>Completa los datos para agregar un producto al inventario.</p>
+                    </div>
+                </div>
+
+                <form id="productForm" class="inventory-form" enctype="multipart/form-data">
+
+                    <input type="hidden" id="productId">
+
+                    <div class="inventory-form-grid">
+
+                        <div class="inventory-field">
+                            <label for="productName">Nombre del producto</label>
+                            <input
+                                type="text"
+                                id="productName"
+                                class="form-control"
+                                placeholder="Ej. Hamburguesa clásica"
+                                minlength="2"
+                                maxlength="120"
+                                required
+                            >
+                        </div>
+
+                        <div class="inventory-field">
+                            <label for="productCategory">Categoría</label>
+                            <select id="productCategory" class="form-select" required>
+                                <option value="">Selecciona una categoría</option>
+                            </select>
+                        </div>
+
+                        <div class="inventory-field">
+                            <label for="productPrice">Precio (RD$)</label>
+                            <input
+                                type="number"
+                                id="productPrice"
+                                class="form-control"
+                                min="0"
+                                step="0.01"
+                                placeholder="250.00"
+                                required
+                            >
+                        </div>
+
+                        <div class="inventory-field">
+                            <label for="productStock">Existencias disponibles</label>
+                            <input
+                                type="number"
+                                id="productStock"
+                                class="form-control"
+                                min="0"
+                                step="1"
+                                value="0"
+                                required
+                            >
+                        </div>
+
+                        <div class="inventory-field inventory-field-full">
+                            <label for="productDescription">Descripción del producto</label>
+                            <textarea
+                                id="productDescription"
+                                class="form-control"
+                                rows="3"
+                                maxlength="500"
+                                placeholder="Describe las características de tu producto..."
+                            ></textarea>
+                        </div>
+
+                        <div class="inventory-field inventory-field-full">
+                            <label for="productImage">Fotografía del producto</label>
+
+                            <div class="inventory-upload-area">
+                                <div class="inventory-upload-icon" aria-hidden="true">
+                                    <span>↑</span>
+                                </div>
+
+                                <div class="inventory-upload-information">
+                                    <strong>Selecciona una imagen</strong>
+                                    <span>Formatos JPG, PNG o WEBP. Máximo 5 MB.</span>
+                                </div>
+
+                                <input
+                                    type="file"
+                                    id="productImage"
+                                    class="form-control"
+                                    accept="image/jpeg,image/png,image/webp"
+                                >
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="inventory-form-actions">
+                        <button
+                            type="submit"
+                            id="productSubmit"
+                            class="inventory-primary-button"
+                        >
+                            Crear producto
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelProductEdit"
+                            class="inventory-secondary-button d-none"
+                        >
+                            Cancelar edición
+                        </button>
+                    </div>
+
+                </form>
+
+                <div class="inventory-table-heading inventory-products-heading">
+                    <div>
+                        <h3>Inventario de productos</h3>
+                        <p>Consulta y administra los productos registrados.</p>
+                    </div>
+                </div>
+
+                <div class="inventory-table-wrapper">
+                    <table class="table inventory-table">
+                        <thead>
+                            <tr>
+                                <th>Imagen</th>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Existencias</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="productsTableBody">
+                            <tr>
+                                <td colspan="7" class="text-center text-muted">
+                                    Selecciona tu comercio para consultar los productos.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="inventory-footer">
+            <span>PídeloYA</span>
+            <span>Administración de inventario</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="/js/commerce-inventory.js"></script>

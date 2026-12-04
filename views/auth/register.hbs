@@ -1,0 +1,102 @@
+
+<div class="login-page">
+    <div class="login-container">
+
+        <div class="login-brand">
+            <div class="brand-icon">P</div>
+            <h1>Pídelo<span>YA</span></h1>
+            <p>Crea tu cuenta y comienza a disfrutar.</p>
+        </div>
+
+        <div class="login-card">
+            <div class="login-heading">
+                <h2>Crear cuenta</h2>
+                <p>Regístrate como cliente para comenzar.</p>
+            </div>
+
+            <form id="registerForm">
+
+                <div class="form-group-custom">
+                    <label for="name">Nombre completo</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        class="form-control-custom"
+                        placeholder="Introduce tu nombre"
+                        minlength="2"
+                        maxlength="100"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group-custom">
+                    <label for="email">Correo electrónico</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="form-control-custom"
+                        placeholder="nombre@correo.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group-custom">
+                    <label for="password">Contraseña</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-control-custom"
+                        placeholder="Mínimo 8 caracteres"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <div class="form-group-custom">
+                    <label for="confirmPassword">Confirmar contraseña</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        class="form-control-custom"
+                        placeholder="Repite tu contraseña"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <div id="registerMessage" class="login-message" hidden></div>
+
+                <button type="submit" class="btn-primary-custom login-button">
+                    Crear mi cuenta
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="login-divider">
+                ¿Ya tienes una cuenta?
+            </div>
+
+            <div class="register-options">
+                <a href="/" class="register-link">
+                    Iniciar sesión
+                </a>
+            </div>
+        </div>
+
+        <p class="login-footer">
+            © 2026 PídeloYA. Todos los derechos reservados.
+        </p>
+
+    </div>
+</div>
+
+<script src="/js/register.js"></script>

@@ -1,0 +1,184 @@
+
+<div class="delivery-layout">
+
+    <aside class="delivery-sidebar">
+
+        <div class="delivery-brand">
+            <div class="delivery-brand-icon">P</div>
+            <div>
+                <h2>PídeloYA</h2>
+                <span>Panel de repartidor</span>
+            </div>
+        </div>
+
+        <div class="delivery-profile">
+            <div class="delivery-avatar">D</div>
+            <div>
+                <strong>Repartidor</strong>
+                <span>Gestión de entregas</span>
+            </div>
+        </div>
+
+        <nav class="delivery-navigation">
+            <span class="delivery-nav-label">MENÚ PRINCIPAL</span>
+
+            <a href="#delivery-overview" class="delivery-nav-button active">
+                <span class="delivery-nav-icon">⌂</span>
+                Resumen
+            </a>
+
+            <a href="#delivery-orders" class="delivery-nav-button">
+                <span class="delivery-nav-icon">▤</span>
+                Mis entregas
+            </a>
+        </nav>
+
+        <div class="delivery-sidebar-bottom">
+            <div class="delivery-sidebar-note">
+                <span>●</span>
+                <p>Tu trabajo hace la diferencia.</p>
+            </div>
+
+            <button id="logoutButton" class="delivery-logout-button">
+                <span>↪</span>
+                Cerrar sesión
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="delivery-main">
+
+        <header class="delivery-topbar">
+            <div>
+                <span class="delivery-breadcrumb">PídeloYA / Repartidor</span>
+                <h1>Panel de entregas</h1>
+            </div>
+
+            <div class="delivery-topbar-badge">
+                <span></span>
+                Área de repartidor
+            </div>
+        </header>
+
+        <div class="delivery-content">
+
+            <section class="delivery-welcome" id="delivery-overview">
+                <div class="delivery-welcome-text">
+                    <span class="delivery-eyebrow">CENTRO DE OPERACIONES</span>
+                    <h2>¡Bienvenido a tu espacio de trabajo!</h2>
+                    <p>
+                        Consulta tus pedidos, administra tu disponibilidad
+                        y mantén tus entregas al día.
+                    </p>
+                </div>
+
+                <div class="delivery-welcome-decoration">
+                    <span>🚚</span>
+                </div>
+            </section>
+
+            <section class="delivery-availability-card">
+                <div class="delivery-availability-info">
+                    <div class="delivery-availability-icon">●</div>
+                    <div>
+                        <span class="delivery-section-label">ESTADO DE TU CUENTA</span>
+                        <h3>Mi disponibilidad</h3>
+                        <p id="availabilityMessage">
+                            Consultando disponibilidad...
+                        </p>
+                    </div>
+                </div>
+
+                <button
+                    class="delivery-availability-button"
+                    id="availabilityButton"
+                    disabled
+                >
+                    Cargando...
+                </button>
+            </section>
+
+            <section class="delivery-stats-section">
+                <div class="delivery-section-heading">
+                    <div>
+                        <span class="delivery-section-label">RESUMEN GENERAL</span>
+                        <h3>Mis estadísticas</h3>
+                    </div>
+                </div>
+
+                <div class="delivery-stats-grid">
+
+                    <article class="delivery-stat-card">
+                        <div class="delivery-stat-top">
+                            <span class="delivery-stat-icon">▤</span>
+                            <span class="delivery-stat-caption">General</span>
+                        </div>
+                        <p>Total de pedidos</p>
+                        <h2 id="totalOrders">0</h2>
+                        <span class="delivery-stat-description">
+                            Pedidos asignados
+                        </span>
+                    </article>
+
+                    <article class="delivery-stat-card delivery-stat-progress">
+                        <div class="delivery-stat-top">
+                            <span class="delivery-stat-icon">↻</span>
+                            <span class="delivery-stat-caption">Activos</span>
+                        </div>
+                        <p>En proceso</p>
+                        <h2 id="inProgressOrders">0</h2>
+                        <span class="delivery-stat-description">
+                            Entregas pendientes de finalizar
+                        </span>
+                    </article>
+
+                    <article class="delivery-stat-card delivery-stat-completed">
+                        <div class="delivery-stat-top">
+                            <span class="delivery-stat-icon">✓</span>
+                            <span class="delivery-stat-caption">Finalizados</span>
+                        </div>
+                        <p>Completados</p>
+                        <h2 id="completedOrders">0</h2>
+                        <span class="delivery-stat-description">
+                            Entregas realizadas
+                        </span>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="delivery-orders-section" id="delivery-orders">
+
+                <div class="delivery-orders-header">
+                    <div>
+                        <span class="delivery-section-label">GESTIÓN DE PEDIDOS</span>
+                        <h3>Mis entregas</h3>
+                        <p>Consulta los detalles y actualiza el estado de tus entregas.</p>
+                    </div>
+
+                    <button id="refreshOrders" class="delivery-refresh-button">
+                        ↻ Actualizar pedidos
+                    </button>
+                </div>
+
+                <div id="ordersMessage" class="alert alert-info">
+                    Cargando pedidos...
+                </div>
+
+                <div id="deliveryOrdersContainer" class="delivery-orders-grid">
+                </div>
+
+            </section>
+
+            <footer class="delivery-footer">
+                <span>© PídeloYA</span>
+                <span>Plataforma de gestión de entregas</span>
+            </footer>
+
+        </div>
+    </main>
+
+</div>
+
+<script src="/js/delivery-dashboard.js"></script>

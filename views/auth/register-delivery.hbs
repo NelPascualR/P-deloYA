@@ -1,0 +1,146 @@
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+
+                    <h2 class="text-center mb-2">
+                        Registro de repartidor
+                    </h2>
+
+                    <p class="text-center text-muted mb-4">
+                        Únete al equipo de repartidores de PídeloYA.
+                    </p>
+
+                    <form id="registerDeliveryForm">
+
+                        <div class="mb-3">
+                            <label for="name" class="form-label">
+                                Nombre completo
+                            </label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="name"
+                                name="name"
+                                minlength="2"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">
+                                Correo electrónico
+                            </label>
+                            <input
+                                type="email"
+                                class="form-control"
+                                id="email"
+                                name="email"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">
+                                Teléfono
+                            </label>
+                            <input
+                                type="tel"
+                                class="form-control"
+                                id="phone"
+                                name="phone"
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="vehicleType" class="form-label">
+                                Tipo de vehículo
+                            </label>
+                            <select
+                                class="form-select"
+                                id="vehicleType"
+                                name="vehicleType"
+                                required
+                            >
+                                <option value="">Selecciona tu vehículo</option>
+                                <option value="Motorcycle">Motocicleta</option>
+                                <option value="Bicycle">Bicicleta</option>
+                                <option value="Car">Automóvil</option>
+                                <option value="Other">Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="vehicleDescription" class="form-label">
+                                Descripción del vehículo
+                            </label>
+                            <textarea
+                                class="form-control"
+                                id="vehicleDescription"
+                                name="vehicleDescription"
+                                rows="2"
+                                maxlength="200"
+                                placeholder="Ejemplo: Honda CG 150, color negro"
+                            ></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">
+                                Contraseña
+                            </label>
+                            <input
+                                type="password"
+                                class="form-control"
+                                id="password"
+                                name="password"
+                                minlength="8"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">
+                                Confirmar contraseña
+                            </label>
+                            <input
+                                type="password"
+                                class="form-control"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                minlength="8"
+                                required
+                            >
+                        </div>
+
+                        <div
+                            id="registerDeliveryMessage"
+                            class="mb-3"
+                            role="alert"
+                        ></div>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary w-100"
+                            id="registerDeliveryButton"
+                        >
+                            Crear cuenta de repartidor
+                        </button>
+
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <a href="/">
+                            Volver al inicio de sesión
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/register-delivery.js"></script>

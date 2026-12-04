@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Correo verificado | PídeloYA</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .verification-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 460px;
+            padding: 45px 30px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .success-icon {
+            width: 85px;
+            height: 85px;
+            background: #dcfce7;
+            color: #16a34a;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 45px;
+            margin: 0 auto 25px;
+        }
+
+        h1 {
+            color: #172554;
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #64748b;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .login-button {
+            display: block;
+            background: #16a34a;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 9px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .login-button:hover {
+            background: #15803d;
+        }
+
+        .brand {
+            margin-top: 28px;
+            color: #16a34a;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="verification-card">
+
+        <div class="success-icon">✓</div>
+
+        <h1>¡Correo verificado!</h1>
+
+        <p>
+            Tu cuenta de PídeloYA ha sido verificada correctamente.
+            Ya puedes iniciar sesión y comenzar a utilizar nuestra plataforma.
+        </p>
+
+        <a href="/" class="login-button">
+            Iniciar sesión
+        </a>
+
+        <div class="brand">
+            PídeloYA
+        </div>
+
+    </main>
+</body>
+</html>

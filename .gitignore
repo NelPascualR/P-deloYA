@@ -1,0 +1,29 @@
+
+# Dependencias
+node_modules/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Registros
+logs/
+*.log
+npm-debug.log*
+
+# Archivos temporales
+tmp/
+temp/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos de Visual Studio Code
+.vscode/*
+!.vscode/extensions.json
+
+# Copia de seguridad local de CSS
+public/css/style-backup.css

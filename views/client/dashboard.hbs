@@ -1,0 +1,329 @@
+
+<div class="client-layout">
+
+    <aside class="client-sidebar">
+        <div class="client-brand">
+            <div class="client-brand-icon">
+                <i class="bi bi-bag-heart-fill"></i>
+            </div>
+            <div>
+                <h4>PídeloYA</h4>
+                <span>Tu plataforma de compras</span>
+            </div>
+        </div>
+
+        <div class="client-sidebar-label">MENÚ PRINCIPAL</div>
+
+        <nav class="client-navigation">
+            <button class="client-nav-button active" data-section="home">
+                <i class="bi bi-house-door"></i>
+                <span>Inicio</span>
+            </button>
+
+            <button class="client-nav-button" data-section="cart">
+                <i class="bi bi-cart3"></i>
+                <span>Mi carrito</span>
+                <span id="cart-count" class="client-cart-count">0</span>
+            </button>
+
+            <button class="client-nav-button" data-section="orders">
+                <i class="bi bi-receipt"></i>
+                <span>Mis pedidos</span>
+            </button>
+
+            <button class="client-nav-button" data-section="addresses">
+                <i class="bi bi-geo-alt"></i>
+                <span>Mis direcciones</span>
+            </button>
+        </nav>
+
+        <div class="client-sidebar-bottom">
+            <div class="client-help-card">
+                <i class="bi bi-headset"></i>
+                <strong>¿Necesitas ayuda?</strong>
+                <p>Estamos aquí para ayudarte con tus compras.</p>
+            </div>
+
+            <button class="client-logout-button" id="logout-button">
+                <i class="bi bi-box-arrow-left"></i>
+                Cerrar sesión
+            </button>
+        </div>
+    </aside>
+
+    <main class="client-main">
+
+        <header class="client-topbar">
+            <div>
+                <span class="client-topbar-subtitle">ESPACIO DEL CLIENTE</span>
+                <h5>Bienvenido a PídeloYA</h5>
+            </div>
+
+            <div class="client-topbar-user">
+                <div class="client-user-avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+                <div>
+                    <strong>Mi cuenta</strong>
+                    <span>Cliente</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="client-content">
+
+            <section id="section-home">
+
+                <div class="client-welcome-banner">
+                    <div class="client-welcome-content">
+                        <span class="client-welcome-label">¡QUÉ BUENO TENERTE AQUÍ!</span>
+                        <h2>Todo lo que necesitas,<br>más cerca de ti.</h2>
+                        <p>Explora tus comercios favoritos y recibe tus productos sin salir de casa.</p>
+                    </div>
+
+                    <div class="client-welcome-icon">
+                        <i class="bi bi-bag-heart"></i>
+                    </div>
+                </div>
+
+                <div class="client-section-heading">
+                    <div>
+                        <span class="client-section-eyebrow">DESCUBRE</span>
+                        <h3>Comercios disponibles</h3>
+                        <p>Encuentra el comercio ideal para tu próxima compra.</p>
+                    </div>
+
+                    <div class="client-search-box">
+                        <i class="bi bi-search"></i>
+                        <input
+                            id="commerce-search"
+                            type="text"
+                            placeholder="Buscar comercios..."
+                        >
+                    </div>
+                </div>
+
+                <div id="commerce-list" class="row g-4">
+                    <div class="col-12 text-muted">Cargando comercios...</div>
+                </div>
+
+                <div id="products-section" class="client-products-section d-none">
+
+                    <div class="client-products-heading">
+                        <div>
+                            <span class="client-section-eyebrow">CATÁLOGO</span>
+                            <h3 id="selected-commerce-name"></h3>
+                        </div>
+
+                        <button id="back-commerces" class="client-back-button">
+                            <i class="bi bi-arrow-left"></i>
+                            Volver a comercios
+                        </button>
+                    </div>
+
+                    <div id="product-list" class="row g-4"></div>
+                </div>
+
+            </section>
+
+            <section id="section-cart" class="d-none client-inner-section">
+                <div class="client-section-heading">
+                    <div>
+                        <span class="client-section-eyebrow">TUS COMPRAS</span>
+                        <h3>Mi carrito</h3>
+                        <p>Revisa tus productos antes de confirmar tu pedido.</p>
+                    </div>
+                    <div class="client-heading-icon">
+                        <i class="bi bi-cart3"></i>
+                    </div>
+                </div>
+
+                <div id="cart-content"></div>
+            </section>
+
+            <section id="section-orders" class="d-none client-inner-section">
+                <div class="client-section-heading">
+                    <div>
+                        <span class="client-section-eyebrow">HISTORIAL</span>
+                        <h3>Mis pedidos</h3>
+                        <p>Consulta el estado y los detalles de tus compras.</p>
+                    </div>
+                    <div class="client-heading-icon">
+                        <i class="bi bi-receipt"></i>
+                    </div>
+                </div>
+
+                <div id="orders-content"></div>
+            </section>
+
+            <section id="section-addresses" class="d-none client-inner-section">
+                <div class="client-section-heading">
+                    <div>
+                        <span class="client-section-eyebrow">ENTREGAS</span>
+                        <h3>Mis direcciones</h3>
+                        <p>Administra los lugares donde recibes tus pedidos.</p>
+                    </div>
+                    <div class="client-heading-icon">
+                        <i class="bi bi-geo-alt"></i>
+                    </div>
+                </div>
+
+                <div class="client-address-card">
+                    <div class="client-card-heading">
+                        <div class="client-card-heading-icon">
+                            <i class="bi bi-plus-circle"></i>
+                        </div>
+                        <div>
+                            <h5>Agregar dirección</h5>
+                            <p>Completa los datos para registrar una dirección nueva.</p>
+                        </div>
+                    </div>
+
+                    <form id="address-form" class="client-address-form">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="form-label">Nombre de la dirección</label>
+                                <input
+                                    class="form-control"
+                                    name="label"
+                                    placeholder="Casa, trabajo..."
+                                    required
+                                >
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Calle y número</label>
+                                <input
+                                    class="form-control"
+                                    name="street"
+                                    placeholder="Calle, número..."
+                                    required
+                                >
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Sector</label>
+                                <input
+                                    class="form-control"
+                                    name="sector"
+                                    placeholder="Nombre del sector"
+                                >
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Ciudad</label>
+                                <input
+                                    class="form-control"
+                                    name="city"
+                                    placeholder="Ciudad"
+                                    required
+                                >
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Provincia</label>
+                                <input
+                                    class="form-control"
+                                    name="province"
+                                    placeholder="Provincia"
+                                    required
+                                >
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Referencia adicional (opcional)</label>
+                                <textarea
+                                    class="form-control"
+                                    name="reference"
+                                    rows="3"
+                                    placeholder="Cerca de..., frente a..."
+                                ></textarea>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        name="isDefault"
+                                        value="true"
+                                        id="defaultAddress"
+                                    >
+                                    <label class="form-check-label" for="defaultAddress">
+                                        Establecer como dirección predeterminada
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <button class="client-primary-button" type="submit">
+                                    <i class="bi bi-check-circle"></i>
+                                    Guardar dirección
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+
+                <div id="addresses-content" class="client-addresses-list"></div>
+            </section>
+
+        </div>
+
+        <footer class="client-footer">
+            <span>© PídeloYA - Tu plataforma de compras.</span>
+            <span>Compras fáciles, entregas rápidas.</span>
+        </footer>
+
+    </main>
+</div>
+
+<div class="modal fade" id="checkout-modal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content client-checkout-modal">
+
+            <div class="modal-header">
+                <div>
+                    <span class="client-section-eyebrow">ÚLTIMO PASO</span>
+                    <h5 class="modal-title">Confirmar pedido</h5>
+                </div>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <label class="form-label">Selecciona la dirección de entrega</label>
+                <select id="checkout-address" class="form-select"></select>
+
+                <label class="form-label mt-3">Notas para el pedido (opcional)</label>
+                <textarea
+                    id="checkout-notes"
+                    class="form-control"
+                    rows="3"
+                    placeholder="Instrucciones para la entrega..."
+                ></textarea>
+
+                <div id="checkout-message" class="mt-3"></div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="client-modal-cancel" data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button id="confirm-order" class="client-primary-button">
+                    <i class="bi bi-check-circle"></i>
+                    Confirmar pedido
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="/js/client-dashboard.js"></script>

@@ -1,0 +1,249 @@
+
+/* ==========================================
+   PÍDELOYA - ESTILOS GENERALES
+========================================== */
+
+:root {
+    --color-primary: #a3e635;
+    --color-primary-dark: #84cc16;
+    --color-dark: #171717;
+    --color-gray: #737373;
+    --color-light: #f5f5f5;
+    --color-white: #ffffff;
+    --color-orange: #f97316;
+    --border-color: #e5e5e5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-light);
+    color: var(--color-dark);
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.btn-primary-custom {
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 22px;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary-custom:hover {
+    background-color: var(--color-primary-dark);
+    color: var(--color-dark);
+}
+
+.form-control-custom {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background-color: var(--color-white);
+    outline: none;
+}
+
+.form-control-custom:focus {
+    border-color: var(--color-primary-dark);
+    box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.2);
+}
+
+.text-muted-custom {
+    color: var(--color-gray);
+}
+
+@media (max-width: 576px) {
+    body {
+        font-size: 14px;
+    }
+}
+
+
+/* ==========================================
+   PÁGINA DE INICIO DE SESIÓN
+========================================== */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background:
+        radial-gradient(circle at top left, rgba(163, 230, 53, 0.15), transparent 35%),
+        var(--color-light);
+}
+
+.login-container {
+    width: 100%;
+    max-width: 440px;
+}
+
+.login-brand {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.brand-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    background: var(--color-primary);
+    color: var(--color-dark);
+    border-radius: 18px;
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.login-brand h1 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.login-brand h1 span {
+    color: var(--color-primary-dark);
+}
+
+.login-brand p {
+    margin-top: 7px;
+    color: var(--color-gray);
+    font-size: 14px;
+}
+
+.login-card {
+    background: var(--color-white);
+    padding: 35px;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+}
+
+.login-heading {
+    margin-bottom: 28px;
+}
+
+.login-heading h2 {
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.login-heading p {
+    color: var(--color-gray);
+    font-size: 14px;
+}
+
+.form-group-custom {
+    margin-bottom: 21px;
+}
+
+.form-group-custom label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.password-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.password-label a {
+    font-size: 12px;
+    color: var(--color-primary-dark);
+    font-weight: 700;
+}
+
+.password-label a:hover,
+.register-link:hover {
+    text-decoration: underline;
+}
+
+.login-button {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+.login-button span {
+    font-size: 20px;
+}
+
+.login-divider {
+    text-align: center;
+    margin: 27px 0 20px;
+    color: var(--color-gray);
+    font-size: 12px;
+}
+
+.register-options {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.register-link {
+    text-align: center;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.register-link.secondary {
+    color: var(--color-gray);
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--color-gray);
+    font-size: 11px;
+}
+
+.login-message {
+    padding: 11px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 25px 20px;
+    }
+
+    .login-brand h1 {
+        font-size: 29px;
+    }
+}
+
+

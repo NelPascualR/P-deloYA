@@ -1,0 +1,208 @@
+
+<div class="admin-layout">
+
+    <!-- Menú lateral -->
+    <aside class="admin-sidebar">
+
+        <a href="/admin" class="admin-brand">
+            <span class="admin-brand-icon">P</span>
+            <span>
+                <strong>PídeloYA</strong>
+                <small>ADMINISTRACIÓN</small>
+            </span>
+        </a>
+
+        <div class="admin-nav-label">MENÚ PRINCIPAL</div>
+
+        <nav class="admin-navigation">
+            <a href="#overview" class="admin-nav-link active">
+                <span class="admin-nav-icon">▦</span>
+                Resumen general
+            </a>
+
+            <a href="#deliveries" class="admin-nav-link">
+                <span class="admin-nav-icon">♙</span>
+                Repartidores
+            </a>
+
+            <a href="#commerces" class="admin-nav-link">
+                <span class="admin-nav-icon">▤</span>
+                Comercios
+            </a>
+        </nav>
+
+        <div class="admin-sidebar-footer">
+            <div class="admin-sidebar-footer-icon">✓</div>
+            <div>
+                <strong>PídeloYA</strong>
+                <small>Panel de control</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="admin-main">
+
+        <!-- Encabezado -->
+        <header class="admin-topbar">
+            <div>
+                <span class="admin-breadcrumb">Administración / Panel</span>
+                <h1>Panel de administración</h1>
+                <p>Controla y supervisa la actividad de PídeloYA.</p>
+            </div>
+
+            <button id="logoutButton" class="admin-logout-button">
+                <span>↪</span>
+                Cerrar sesión
+            </button>
+        </header>
+
+        <!-- Resumen -->
+        <section id="overview" class="admin-section">
+
+            <div class="admin-section-heading">
+                <div>
+                    <span class="admin-eyebrow">VISTA GENERAL</span>
+                    <h2>Resumen de la plataforma</h2>
+                    <p>Indicadores principales de tu negocio.</p>
+                </div>
+            </div>
+
+            <div class="admin-stats-grid">
+
+                <article class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span class="admin-stat-icon icon-users">♙</span>
+                        <span class="admin-stat-label">USUARIOS</span>
+                    </div>
+                    <h3 id="totalUsers">0</h3>
+                    <p>Total de usuarios registrados</p>
+                </article>
+
+                <article class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span class="admin-stat-icon icon-commerce">▤</span>
+                        <span class="admin-stat-label">COMERCIOS</span>
+                    </div>
+                    <h3 id="activeCommerces">0</h3>
+                    <p>Comercios activos</p>
+                </article>
+
+                <article class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span class="admin-stat-icon icon-pending">◷</span>
+                        <span class="admin-stat-label">APROBACIONES</span>
+                    </div>
+                    <h3 id="pendingCommerces">0</h3>
+                    <p>Comercios pendientes</p>
+                </article>
+
+                <article class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span class="admin-stat-icon icon-orders">▣</span>
+                        <span class="admin-stat-label">PEDIDOS</span>
+                    </div>
+                    <h3 id="totalOrders">0</h3>
+                    <p>Pedidos registrados</p>
+                </article>
+
+                <article class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span class="admin-stat-icon icon-pending">◷</span>
+                        <span class="admin-stat-label">PENDIENTES</span>
+                    </div>
+                    <h3 id="pendingOrders">0</h3>
+                    <p>Pedidos por completar</p>
+                </article>
+
+                <article class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span class="admin-stat-icon icon-completed">✓</span>
+                        <span class="admin-stat-label">COMPLETADOS</span>
+                    </div>
+                    <h3 id="completedOrders">0</h3>
+                    <p>Pedidos completados</p>
+                </article>
+
+                <article class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span class="admin-stat-icon icon-products">▧</span>
+                        <span class="admin-stat-label">PRODUCTOS</span>
+                    </div>
+                    <h3 id="totalProducts">0</h3>
+                    <p>Productos activos</p>
+                </article>
+
+                <article class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span class="admin-stat-icon icon-delivery">♧</span>
+                        <span class="admin-stat-label">REPARTIDORES</span>
+                    </div>
+                    <h3 id="availableDeliveries">0</h3>
+                    <p>Disponibles actualmente</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Gestión de repartidores -->
+        <section id="deliveries" class="admin-section admin-content-card">
+
+            <div class="admin-card-heading">
+                <div>
+                    <span class="admin-eyebrow">PERSONAL DE ENTREGA</span>
+                    <h2>Gestión de repartidores</h2>
+                    <p>Consulta y administra las cuentas de los repartidores.</p>
+                </div>
+
+                <button id="refreshDeliveries" class="admin-refresh-button">
+                    ↻ Actualizar
+                </button>
+            </div>
+
+            <div class="admin-card-content">
+                <div id="deliveriesList">
+                    <p class="text-muted">Cargando repartidores...</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Gestión de comercios -->
+        <section id="commerces" class="admin-section admin-content-card">
+
+            <div class="admin-card-heading">
+                <div>
+                    <span class="admin-eyebrow">GESTIÓN COMERCIAL</span>
+                    <h2>Comercios pendientes</h2>
+                    <p>Revisa las solicitudes de registro y administra su aprobación.</p>
+                </div>
+
+                <button id="refreshCommerces" class="admin-refresh-button">
+                    ↻ Actualizar
+                </button>
+            </div>
+
+            <div class="admin-card-content">
+
+                <div id="adminMessage"></div>
+
+                <div id="pendingCommercesList">
+                    <p class="text-muted">Cargando comercios pendientes...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="admin-footer">
+            <span>PídeloYA · Panel de administración</span>
+            <span>Gestión de la plataforma</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/js/admin-dashboard.js"></script>

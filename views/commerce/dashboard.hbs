@@ -1,0 +1,328 @@
+
+<div class="commerce-layout">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="commerce-sidebar">
+
+        <a href="/commerce" class="commerce-brand">
+            <div class="commerce-brand-icon">P</div>
+            <div>
+                <strong>PídeloYA</strong>
+                <small>PANEL DE COMERCIO</small>
+            </div>
+        </a>
+
+        <div class="commerce-nav-label">MENÚ PRINCIPAL</div>
+
+        <nav class="commerce-navigation">
+
+            <a href="#overview" class="commerce-nav-link active">
+                <span class="commerce-nav-icon">⌂</span>
+                <span>Resumen</span>
+            </a>
+
+            <a href="#availability" class="commerce-nav-link">
+                <span class="commerce-nav-icon">◉</span>
+                <span>Mis comercios</span>
+            </a>
+
+            <a href="/commerce/inventory" class="commerce-nav-link">
+                <span class="commerce-nav-icon">▦</span>
+                <span>Inventario</span>
+            </a>
+
+            <a href="#orders" class="commerce-nav-link">
+                <span class="commerce-nav-icon">▤</span>
+                <span>Pedidos recibidos</span>
+            </a>
+
+        </nav>
+
+        <div class="commerce-sidebar-footer">
+            <div class="commerce-sidebar-footer-icon">C</div>
+            <div>
+                <strong>Panel de comercio</strong>
+                <small>Gestión de tu negocio</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="commerce-main">
+
+        <!-- ENCABEZADO -->
+        <header class="commerce-topbar">
+
+            <div>
+                <span class="commerce-breadcrumb">
+                    PÍDELOYA / COMERCIO
+                </span>
+
+                <h1>Panel de comercio</h1>
+
+                <p>
+                    Administra tus negocios, productos y pedidos desde un solo lugar.
+                </p>
+            </div>
+
+            <button
+                class="commerce-logout-button"
+                id="logoutButton"
+                type="button"
+            >
+                <span>↪</span>
+                Cerrar sesión
+            </button>
+
+        </header>
+
+
+        <!-- RESUMEN -->
+        <section class="commerce-section" id="overview">
+
+            <div class="commerce-section-heading">
+                <div>
+                    <span class="commerce-eyebrow">RESUMEN GENERAL</span>
+                    <h2>Actividad de tus pedidos</h2>
+                    <p>
+                        Consulta el estado de los pedidos que han recibido tus comercios.
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- ESTADÍSTICAS -->
+            <div class="commerce-stats-grid">
+
+                <article class="commerce-stat-card">
+
+                    <div class="commerce-stat-top">
+                        <div class="commerce-stat-icon commerce-icon-orders">
+                            ▤
+                        </div>
+                        <span class="commerce-stat-label">PEDIDOS REGISTRADOS</span>
+                    </div>
+
+                    <h3 id="totalOrders">0</h3>
+
+                    <p>Total de pedidos recibidos</p>
+
+                </article>
+
+
+                <article class="commerce-stat-card">
+
+                    <div class="commerce-stat-top">
+                        <div class="commerce-stat-icon commerce-icon-pending">
+                            ◷
+                        </div>
+                        <span class="commerce-stat-label">PENDIENTES</span>
+                    </div>
+
+                    <h3 id="pendingOrders">0</h3>
+
+                    <p>Pedidos esperando atención</p>
+
+                </article>
+
+
+                <article class="commerce-stat-card">
+
+                    <div class="commerce-stat-top">
+                        <div class="commerce-stat-icon commerce-icon-completed">
+                            ✓
+                        </div>
+                        <span class="commerce-stat-label">COMPLETADOS</span>
+                    </div>
+
+                    <h3 id="completedOrders">0</h3>
+
+                    <p>Pedidos finalizados</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- DISPONIBILIDAD DE COMERCIOS -->
+        <section class="commerce-section" id="availability">
+
+            <div class="commerce-section-heading">
+                <div>
+                    <span class="commerce-eyebrow">MIS NEGOCIOS</span>
+                    <h2>Disponibilidad de mis comercios</h2>
+                    <p>
+                        Controla cuándo tus comercios están disponibles para recibir pedidos.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="commerce-content-card">
+
+                <div class="commerce-card-heading">
+
+                    <div>
+                        <h2>Mis comercios</h2>
+                        <p>
+                            Administra el estado de apertura de cada negocio.
+                        </p>
+                    </div>
+
+                    <span class="commerce-heading-icon">⌂</span>
+
+                </div>
+
+
+                <div class="commerce-card-content">
+
+                    <div
+                        id="commerceAvailabilityMessage"
+                        class="alert alert-info"
+                    >
+                        Cargando tus comercios...
+                    </div>
+
+                    <div
+                        id="commerceList"
+                        class="row g-3"
+                    >
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACCESO AL INVENTARIO -->
+        <section class="commerce-section">
+
+            <div class="commerce-inventory-card">
+
+                <div class="commerce-inventory-icon">
+                    ▦
+                </div>
+
+                <div class="commerce-inventory-info">
+
+                    <span class="commerce-eyebrow">GESTIÓN DE PRODUCTOS</span>
+
+                    <h2>Gestiona tu inventario</h2>
+
+                    <p>
+                        Administra las categorías, productos, precios y existencias
+                        de tu comercio.
+                    </p>
+
+                </div>
+
+                <a
+                    href="/commerce/inventory"
+                    class="commerce-inventory-button"
+                >
+                    Gestionar inventario
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- PEDIDOS RECIBIDOS -->
+        <section class="commerce-section" id="orders">
+
+            <div class="commerce-section-heading">
+                <div>
+                    <span class="commerce-eyebrow">GESTIÓN DE VENTAS</span>
+                    <h2>Pedidos recibidos</h2>
+                    <p>
+                        Consulta los pedidos, asigna repartidores y gestiona las cancelaciones.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="commerce-content-card">
+
+                <div class="commerce-card-heading">
+
+                    <div>
+                        <h2>Lista de pedidos</h2>
+                        <p>
+                            Información de los pedidos realizados por tus clientes.
+                        </p>
+                    </div>
+
+                    <button
+                        class="commerce-refresh-button"
+                        id="refreshOrders"
+                        type="button"
+                    >
+                        ↻ Actualizar pedidos
+                    </button>
+
+                </div>
+
+
+                <div class="commerce-card-content">
+
+                    <div
+                        id="ordersMessage"
+                        class="alert alert-info"
+                    >
+                        Cargando pedidos...
+                    </div>
+
+
+                    <div class="table-responsive commerce-table-wrapper">
+
+                        <table class="table table-hover align-middle commerce-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Pedido</th>
+                                    <th>Cliente</th>
+                                    <th>Comercio</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                    <th>Repartidor</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="ordersTableBody">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="commerce-footer">
+
+            <span>© 2026 PídeloYA. Todos los derechos reservados.</span>
+
+            <span>Panel de gestión de comercios</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="/js/commerce-dashboard.js"></script>

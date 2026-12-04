@@ -1,0 +1,699 @@
+/* ==========================================
+   PANEL DE COMERCIO
+========================================== */
+
+.commerce-layout {
+    --commerce-primary: #a3e635;
+    --commerce-primary-dark: #84cc16;
+    --commerce-sidebar: #17231f;
+    --commerce-sidebar-muted: #a9b8ae;
+    --commerce-background: #f4f7f4;
+    --commerce-surface: #ffffff;
+    --commerce-text: #17231f;
+    --commerce-muted: #718078;
+    --commerce-border: #e6ece7;
+
+    min-height: 100vh;
+    display: flex;
+    background: var(--commerce-background);
+    color: var(--commerce-text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* MENÚ LATERAL */
+
+.commerce-sidebar {
+    width: 255px;
+    min-height: 100vh;
+    padding: 30px 19px 20px;
+    background: var(--commerce-sidebar);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.commerce-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 9px;
+    margin-bottom: 48px;
+    color: #ffffff;
+}
+
+.commerce-brand:hover {
+    color: #ffffff;
+}
+
+.commerce-brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--commerce-primary);
+    color: var(--commerce-sidebar);
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.commerce-brand strong {
+    display: block;
+    font-size: 21px;
+    letter-spacing: -0.8px;
+}
+
+.commerce-brand small {
+    display: block;
+    margin-top: 3px;
+    color: var(--commerce-primary);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.commerce-nav-label {
+    padding: 0 11px;
+    margin-bottom: 13px;
+    color: #718078;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.commerce-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.commerce-nav-link {
+    min-height: 47px;
+    padding: 0 13px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 10px;
+    color: var(--commerce-sidebar-muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.commerce-nav-link:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+}
+
+.commerce-nav-link.active {
+    background: rgba(163, 230, 53, 0.13);
+    color: var(--commerce-primary);
+}
+
+.commerce-nav-icon {
+    width: 21px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.commerce-sidebar-footer {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: auto;
+    padding: 17px 10px 5px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.commerce-sidebar-footer-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(163, 230, 53, 0.14);
+    color: var(--commerce-primary);
+    font-weight: 800;
+}
+
+.commerce-sidebar-footer strong,
+.commerce-sidebar-footer small {
+    display: block;
+}
+
+.commerce-sidebar-footer strong {
+    font-size: 12px;
+}
+
+.commerce-sidebar-footer small {
+    margin-top: 3px;
+    color: var(--commerce-sidebar-muted);
+    font-size: 10px;
+}
+
+
+/* CONTENIDO PRINCIPAL */
+
+.commerce-main {
+    width: calc(100% - 255px);
+    min-width: 0;
+    padding: 37px 42px 24px;
+}
+
+.commerce-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 39px;
+}
+
+.commerce-breadcrumb {
+    color: var(--commerce-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.commerce-topbar h1 {
+    margin: 8px 0 6px;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.commerce-topbar p,
+.commerce-section-heading p,
+.commerce-card-heading p {
+    margin: 0;
+    color: var(--commerce-muted);
+    font-size: 13px;
+}
+
+
+/* CERRAR SESIÓN */
+
+.commerce-logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 16px;
+    border: 1px solid #f1caca;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #c03939;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+    flex-shrink: 0;
+}
+
+.commerce-logout-button:hover {
+    background: #fff1f1;
+    border-color: #e6aaaa;
+}
+
+.commerce-logout-button span {
+    font-size: 17px;
+}
+
+
+/* SECCIONES */
+
+.commerce-section {
+    margin-bottom: 30px;
+    scroll-margin-top: 25px;
+}
+
+.commerce-section-heading {
+    margin-bottom: 19px;
+}
+
+.commerce-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #719b35;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.commerce-section-heading h2,
+.commerce-card-heading h2 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+
+/* ESTADÍSTICAS */
+
+.commerce-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.commerce-stat-card {
+    min-width: 0;
+    padding: 21px;
+    border: 1px solid var(--commerce-border);
+    border-radius: 14px;
+    background: var(--commerce-surface);
+    box-shadow: 0 3px 12px rgba(23, 35, 31, 0.025);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.commerce-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(23, 35, 31, 0.07);
+}
+
+.commerce-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 19px;
+}
+
+.commerce-stat-icon {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.commerce-icon-orders {
+    background: #eaf0ff;
+    color: #5475c7;
+}
+
+.commerce-icon-pending {
+    background: #fff4df;
+    color: #c88a23;
+}
+
+.commerce-icon-completed {
+    background: #e4f7ed;
+    color: #24965c;
+}
+
+.commerce-stat-label {
+    color: var(--commerce-muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.commerce-stat-card h3 {
+    margin: 0 0 5px;
+    color: var(--commerce-text);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.commerce-stat-card p {
+    margin: 0;
+    color: var(--commerce-muted);
+    font-size: 11px;
+}
+
+
+/* TARJETAS DE CONTENIDO */
+
+.commerce-content-card {
+    overflow: hidden;
+    border: 1px solid var(--commerce-border);
+    border-radius: 15px;
+    background: var(--commerce-surface);
+    box-shadow: 0 3px 12px rgba(23, 35, 31, 0.025);
+}
+
+.commerce-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    padding: 23px 25px;
+    border-bottom: 1px solid var(--commerce-border);
+}
+
+.commerce-card-content {
+    padding: 23px 25px;
+}
+
+.commerce-heading-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #eef8dd;
+    color: #659b21;
+    font-size: 23px;
+}
+
+
+/* COMERCIOS GENERADOS POR JAVASCRIPT */
+
+.commerce-layout #commerceList > div {
+    min-width: 0;
+}
+
+.commerce-layout #commerceList > div > .border {
+    height: 100%;
+    padding: 19px !important;
+    border: 1px solid var(--commerce-border) !important;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: none;
+}
+
+.commerce-layout #commerceList h5 {
+    color: var(--commerce-text);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.commerce-layout #commerceList p {
+    color: var(--commerce-muted);
+    font-size: 12px;
+}
+
+.commerce-layout #commerceList .badge {
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+.commerce-layout #commerceList .btn {
+    padding: 9px 13px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.commerce-layout #commerceList .btn-success {
+    background: #84cc16;
+    border-color: #84cc16;
+    color: #17231f;
+}
+
+.commerce-layout #commerceList .btn-success:hover {
+    background: #a3e635;
+    border-color: #a3e635;
+}
+
+.commerce-layout #commerceList .btn-outline-danger {
+    border-color: #e7baba;
+    color: #c03939;
+}
+
+.commerce-layout #commerceList .btn-outline-danger:hover {
+    background: #fff1f1;
+}
+
+
+/* MENSAJES */
+
+.commerce-layout #commerceAvailabilityMessage,
+.commerce-layout #ordersMessage {
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+
+/* INVENTARIO */
+
+.commerce-inventory-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    border: 1px solid #dce9ce;
+    border-radius: 15px;
+    background:
+        linear-gradient(115deg, #f1f9e8 0%, #ffffff 80%);
+    box-shadow: 0 3px 12px rgba(23, 35, 31, 0.025);
+}
+
+.commerce-inventory-icon {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 15px;
+    background: #e4f3d2;
+    color: #659b21;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.commerce-inventory-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.commerce-inventory-info h2 {
+    margin: 0 0 6px;
+    color: var(--commerce-text);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.commerce-inventory-info p {
+    margin: 0;
+    color: var(--commerce-muted);
+    font-size: 12px;
+}
+
+.commerce-inventory-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-shrink: 0;
+    padding: 12px 17px;
+    border: 1px solid #84cc16;
+    border-radius: 9px;
+    background: #84cc16;
+    color: #17231f;
+    font-size: 11px;
+    font-weight: 800;
+    transition: 0.2s ease;
+}
+
+.commerce-inventory-button:hover {
+    background: #a3e635;
+    border-color: #a3e635;
+    color: #17231f;
+}
+
+.commerce-inventory-button span {
+    font-size: 17px;
+}
+
+
+/* TABLA DE PEDIDOS */
+
+.commerce-refresh-button {
+    flex-shrink: 0;
+    padding: 9px 14px;
+    border: 1px solid var(--commerce-border);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--commerce-text);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.commerce-refresh-button:hover {
+    background: #f0f8e7;
+    border-color: #cce5a5;
+    color: #5e8b25;
+}
+
+.commerce-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.commerce-table {
+    width: 100%;
+    min-width: 850px;
+    margin-bottom: 0;
+    color: var(--commerce-text);
+    font-size: 12px;
+}
+
+.commerce-table thead th {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--commerce-border);
+    background: #f8faf7;
+    color: var(--commerce-muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.commerce-table tbody td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #edf1ed;
+    vertical-align: middle;
+}
+
+.commerce-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.commerce-table tbody tr:hover {
+    background: #fafcf8;
+}
+
+.commerce-table .badge {
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+.commerce-table .btn {
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.commerce-table .btn-primary {
+    background: #84cc16;
+    border-color: #84cc16;
+    color: #17231f;
+}
+
+.commerce-table .btn-primary:hover {
+    background: #a3e635;
+    border-color: #a3e635;
+}
+
+.commerce-table .btn-outline-danger {
+    border-color: #e7baba;
+    color: #c03939;
+}
+
+.commerce-table .btn-outline-danger:hover {
+    background: #fff1f1;
+}
+
+
+/* PIE DE PÁGINA */
+
+.commerce-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 2px 5px;
+    border-top: 1px solid var(--commerce-border);
+    color: var(--commerce-muted);
+    font-size: 10px;
+}
+
+
+
+/* DISEÑO RESPONSIVE DEL COMERCIO */
+
+@media (max-width: 1100px) {
+    .commerce-sidebar { width: 220px; }
+    .commerce-main {
+        width: calc(100% - 220px);
+        padding: 30px 25px 22px;
+    }
+    .commerce-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .commerce-layout { display: block; }
+    .commerce-sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        padding: 16px;
+    }
+    .commerce-brand { margin-bottom: 17px; }
+    .commerce-nav-label,
+    .commerce-sidebar-footer { display: none; }
+    .commerce-navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+    .commerce-nav-link {
+        min-height: 38px;
+        padding: 0 10px;
+        font-size: 11px;
+    }
+    .commerce-nav-icon { font-size: 15px; }
+    .commerce-main {
+        width: 100%;
+        padding: 25px 16px;
+    }
+    .commerce-topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 29px;
+    }
+    .commerce-topbar h1 { font-size: 24px; }
+    .commerce-logout-button { align-self: flex-start; }
+    .commerce-stats-grid { gap: 10px; }
+    .commerce-stat-card { padding: 15px; }
+    .commerce-stat-card h3 { font-size: 25px; }
+    .commerce-stat-top {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 13px;
+    }
+    .commerce-stat-label { font-size: 8px; }
+    .commerce-card-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 19px;
+    }
+    .commerce-card-content { padding: 16px; }
+    .commerce-inventory-card {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px;
+    }
+    .commerce-inventory-button { width: 100%; }
+    .commerce-footer {
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+
+@media (max-width: 380px) {
+    .commerce-stats-grid { grid-template-columns: 1fr; }
+}

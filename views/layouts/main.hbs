@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="PídeloYA: pide tus productos favoritos de forma rápida y sencilla.">
+
+    <title>{{#if title}}{{title}} | {{/if}}PídeloYA</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Estilos generales de la aplicación -->
+    <link rel="stylesheet" href="/css/style.css">
+
+    <!-- Estilos específicos de cada página -->
+    {{#if pageCss}}
+        <link rel="stylesheet" href="/css/{{pageCss}}">
+    {{/if}}
+</head>
+
+<body>
+
+    {{{body}}}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/login.js"></script>
+
+</body>
+</html>

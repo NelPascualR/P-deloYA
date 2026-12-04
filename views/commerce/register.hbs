@@ -1,0 +1,226 @@
+
+<div class="login-page">
+    <div class="login-container" style="max-width: 650px;">
+        <div class="login-brand">
+            <div class="brand-icon">P</div>
+            <h1>Pídelo<span>YA</span></h1>
+            <p>Registra tu negocio y comienza a recibir pedidos.</p>
+        </div>
+
+        <div class="login-card">
+            <div class="login-heading">
+                <h2>Registra tu comercio</h2>
+                <p>Primero crea tu cuenta de propietario y luego completa los datos de tu negocio.</p>
+            </div>
+
+            <form id="commerceRegisterForm">
+
+                <h3>Datos del propietario</h3>
+
+                <div class="form-group-custom">
+                    <label for="ownerName">Nombre completo</label>
+                    <input
+                        type="text"
+                        id="ownerName"
+                        name="ownerName"
+                        class="form-control-custom"
+                        placeholder="Nombre del propietario"
+                        minlength="2"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-group-custom">
+                    <label for="ownerEmail">Correo electrónico</label>
+                    <input
+                        type="email"
+                        id="ownerEmail"
+                        name="ownerEmail"
+                        class="form-control-custom"
+                        placeholder="nombre@correo.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group-custom">
+                    <label for="ownerPassword">Contraseña</label>
+                    <input
+                        type="password"
+                        id="ownerPassword"
+                        name="ownerPassword"
+                        class="form-control-custom"
+                        placeholder="Mínimo 8 caracteres"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <div class="form-group-custom">
+                    <label for="confirmPassword">Confirmar contraseña</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        class="form-control-custom"
+                        placeholder="Repite tu contraseña"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <hr>
+
+                <h3>Datos del comercio</h3>
+
+                <div class="form-group-custom">
+                    <label for="commerceName">Nombre del comercio</label>
+                    <input
+                        type="text"
+                        id="commerceName"
+                        name="commerceName"
+                        class="form-control-custom"
+                        placeholder="Nombre de tu negocio"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-group-custom">
+                    <label for="commerceDescription">Descripción</label>
+                    <textarea
+                        id="commerceDescription"
+                        name="commerceDescription"
+                        class="form-control-custom"
+                        placeholder="Describe brevemente tu negocio"
+                        maxlength="500"
+                        rows="3"
+                    ></textarea>
+                </div>
+
+                <div class="form-group-custom">
+                    <label for="commerceType">Tipo de comercio</label>
+                    <select
+                        id="commerceType"
+                        name="commerceType"
+                        class="form-control-custom"
+                        required
+                    >
+                        <option value="">Cargando tipos de comercio...</option>
+                    </select>
+                </div>
+
+                <div class="form-group-custom">
+                    <label for="commercePhone">Teléfono del comercio</label>
+                    <input
+                        type="tel"
+                        id="commercePhone"
+                        name="commercePhone"
+                        class="form-control-custom"
+                        placeholder="809-000-0000"
+                        required
+                    >
+                </div>
+
+                <div class="form-group-custom">
+                    <label for="commerceEmail">Correo del comercio (opcional)</label>
+                    <input
+                        type="email"
+                        id="commerceEmail"
+                        name="commerceEmail"
+                        class="form-control-custom"
+                        placeholder="negocio@correo.com"
+                    >
+                </div>
+
+                <hr>
+
+                <h3>Dirección del comercio</h3>
+
+                <div class="form-group-custom">
+                    <label for="street">Calle y número</label>
+                    <input
+                        type="text"
+                        id="street"
+                        name="street"
+                        class="form-control-custom"
+                        placeholder="Calle principal, número"
+                        required
+                    >
+                </div>
+
+                <div class="form-group-custom">
+                    <label for="sector">Sector (opcional)</label>
+                    <input
+                        type="text"
+                        id="sector"
+                        name="sector"
+                        class="form-control-custom"
+                        placeholder="Sector o barrio"
+                    >
+                </div>
+
+                <div class="form-group-custom">
+                    <label for="city">Ciudad</label>
+                    <input
+                        type="text"
+                        id="city"
+                        name="city"
+                        class="form-control-custom"
+                        placeholder="Ciudad"
+                        required
+                    >
+                </div>
+
+                <div class="form-group-custom">
+                    <label for="province">Provincia</label>
+                    <input
+                        type="text"
+                        id="province"
+                        name="province"
+                        class="form-control-custom"
+                        placeholder="Provincia"
+                        required
+                    >
+                </div>
+
+                <div class="form-group-custom">
+                    <label for="reference">Referencia (opcional)</label>
+                    <textarea
+                        id="reference"
+                        name="reference"
+                        class="form-control-custom"
+                        placeholder="Indica cómo llegar al establecimiento"
+                        rows="2"
+                    ></textarea>
+                </div>
+
+                <div id="commerceRegisterMessage" class="login-message" hidden></div>
+
+                <button
+                    type="submit"
+                    class="btn-primary-custom login-button"
+                    id="commerceRegisterButton"
+                >
+                    Registrar mi comercio <span>→</span>
+                </button>
+            </form>
+
+            <div class="login-divider">
+                ¿Ya tienes una cuenta?
+            </div>
+
+            <div class="register-options">
+                <a href="/" class="register-link">Iniciar sesión</a>
+            </div>
+        </div>
+
+        <p class="login-footer">
+            © 2026 PídeloYA. Todos los derechos reservados.
+        </p>
+    </div>
+</div>
+
+<script src="/js/commerce-register.js"></script>
