@@ -9,8 +9,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const API = '/api';
+
     let commerces = [];
     let addresses = [];
+    let favorites = [];
     let currentCommerce = null;
 
     const $ = (selector) => document.querySelector(selector);
@@ -61,26 +63,65 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
+    // Obtener el comercio asociado a un favorito
+    function getFavoriteCommerce(favorite) {
+        if (!favorite) return null;
+
+        if (favorite.commerce && typeof favorite.commerce === 'object') {
+            return favorite.commerce;
+        }
+
+        return null;
+    }
+
+    // Comprobar si un comercio está guardado
+    function isFavorite(commerceId) {
+        return favorites.some(favorite => {
+            const commerce = getFavoriteCommerce(favorite);
+            const favoriteCommerceId =
+                commerce?._id || favorite.commerce;
+
+            return String(favoriteCommerceId) === String(commerceId);
+        });
+    }
+
+    // Mostrar las secciones
     function showSection(section) {
-        ['home', 'cart', 'orders', 'addresses'].forEach(name => {
-            $(`#section-${name}`).classList.toggle('d-none', name !== section);
+        [
+            'home',
+            'cart',
+            'orders',
+            'addresses',
+            'favorites'
+        ].forEach(name => {
+            const sectionElement = $(`#section-${name}`);
+
+            if (sectionElement) {
+                sectionElement.classList.toggle(
+                    'd-none',
+                    name !== section
+                );
+            }
         });
 
         document.querySelectorAll('[data-section]').forEach(button => {
             button.classList.toggle(
-                'btn-primary',
+                'active',
                 button.dataset.section === section
             );
-
-            button.classList.toggle(
-                'btn-light',
-                button.dataset.section !== section
-            );
         });
+
+        // Si se cambia de sección, cerrar el catálogo de productos
+        if (section !== 'home') {
+            $('#products-section').classList.add('d-none');
+            $('#commerce-list').classList.remove('d-none');
+            currentCommerce = null;
+        }
 
         if (section === 'cart') loadCart();
         if (section === 'orders') loadOrders();
         if (section === 'addresses') loadAddresses();
+        if (section === 'favorites') loadFavorites();
     }
 
     // Cargar comercios
@@ -112,36 +153,217 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        container.innerHTML = items.map(commerce => `
-            <div class="col-md-6 col-xl-4">
-                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-                    <div class="bg-light text-center p-4">
-                        ${commerce.logo
-                            ? `<img src="${commerce.logo}" alt="" style="height:90px;max-width:100%;object-fit:contain">`
-                            : '<i class="bi bi-shop fs-1 text-primary"></i>'}
-                    </div>
+        container.innerHTML = items.map(commerce => {
+            const saved = isFavorite(commerce._id);
 
-                    <div class="card-body">
-                        <h5 class="fw-bold">${commerce.name || 'Comercio'}</h5>
+            return `
+                <div class="col-md-6 col-xl-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
 
-                        <p class="text-muted small">
-                            ${commerce.description || 'Descubre sus productos disponibles.'}
-                        </p>
+                        <div class="bg-light text-center p-4 position-relative">
+                            ${commerce.logo
+                                ? `<img src="${commerce.logo}" alt=""
+                                    style="height:90px;max-width:100%;object-fit:contain">`
+                                : '<i class="bi bi-shop fs-1 text-primary"></i>'}
 
-                        <button class="btn btn-primary w-100"
-                            data-commerce-id="${commerce._id}">
-                            Ver productos
-                        </button>
+                            <button
+                                type="button"
+                                class="btn btn-light rounded-circle shadow-sm position-absolute top-0 end-0 m-3"
+                                data-favorite-toggle="${commerce._id}"
+                                title="${saved ? 'Quitar de favoritos' : 'Agregar a favoritos'}"
+                                aria-label="${saved ? 'Quitar de favoritos' : 'Agregar a favoritos'}">
+
+                                <i class="bi ${saved
+                                    ? 'bi-heart-fill text-danger'
+                                    : 'bi-heart'} fs-5"></i>
+                            </button>
+                        </div>
+
+                        <div class="card-body">
+                            <h5 class="fw-bold">
+                                ${commerce.name || 'Comercio'}
+                            </h5>
+
+                            <p class="text-muted small">
+                                ${commerce.description || 'Descubre sus productos disponibles.'}
+                            </p>
+
+                            <button
+                                class="btn btn-primary w-100"
+                                data-commerce-id="${commerce._id}">
+                                Ver productos
+                            </button>
+                        </div>
                     </div>
                 </div>
-            </div>
-        `).join('');
+            `;
+        }).join('');
 
         container.querySelectorAll('[data-commerce-id]').forEach(button => {
             button.addEventListener('click', () => {
                 openCommerce(button.dataset.commerceId);
             });
         });
+
+        container.querySelectorAll('[data-favorite-toggle]').forEach(button => {
+            button.addEventListener('click', () => {
+                toggleFavorite(button.dataset.favoriteToggle);
+            });
+        });
+    }
+
+    // Cargar favoritos
+    async function loadFavorites() {
+        const container = $('#favorites-content');
+
+        if (!container) return;
+
+        try {
+            const data = await request('/favorites');
+            favorites = getItems(data, ['favorites']);
+
+            renderFavorites();
+
+            // Actualizar los corazones del catálogo
+            if (commerces.length) {
+                const searchInput = $('#commerce-search');
+                const term = searchInput
+                    ? searchInput.value.toLowerCase()
+                    : '';
+
+                renderCommerces(
+                    commerces.filter(commerce =>
+                        (commerce.name || '').toLowerCase().includes(term)
+                    )
+                );
+            }
+        } catch (error) {
+            showMessage(container, error.message, 'danger');
+        }
+    }
+
+    // Mostrar favoritos
+    function renderFavorites() {
+        const container = $('#favorites-content');
+
+        if (!container) return;
+
+        const validFavorites = favorites
+            .map(favorite => ({
+                favorite,
+                commerce: getFavoriteCommerce(favorite)
+            }))
+            .filter(item => item.commerce && item.commerce._id);
+
+        if (!validFavorites.length) {
+            container.innerHTML = `
+                <div class="col-12">
+                    <div class="text-center py-5">
+                        <i class="bi bi-heart fs-1 text-muted"></i>
+
+                        <h5 class="fw-bold mt-3">
+                            Todavía no tienes comercios favoritos.
+                        </h5>
+
+                        <p class="text-muted">
+                            Explora los comercios y agrega los que más te gusten.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="btn btn-primary"
+                            data-go-home>
+                            Explorar comercios
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            const goHomeButton = container.querySelector('[data-go-home]');
+
+            if (goHomeButton) {
+                goHomeButton.addEventListener('click', () => {
+                    showSection('home');
+                });
+            }
+
+            return;
+        }
+
+        container.innerHTML = validFavorites.map(({ commerce }) => `
+            <div class="col-md-6 col-xl-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+
+                    <div class="bg-light text-center p-4">
+                        ${commerce.logo
+                            ? `<img src="${commerce.logo}" alt=""
+                                style="height:90px;max-width:100%;object-fit:contain">`
+                            : '<i class="bi bi-shop fs-1 text-primary"></i>'}
+                    </div>
+
+                    <div class="card-body">
+                        <h5 class="fw-bold">
+                            ${commerce.name || 'Comercio'}
+                        </h5>
+
+                        <p class="text-muted small">
+                            ${commerce.description || 'Descubre sus productos disponibles.'}
+                        </p>
+
+                        <button
+                            type="button"
+                            class="btn btn-primary w-100 mb-2"
+                            data-favorite-commerce="${commerce._id}">
+                            Ver productos
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-danger w-100"
+                            data-favorite-remove="${commerce._id}">
+                            <i class="bi bi-heartbreak"></i>
+                            Quitar de favoritos
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+
+        container.querySelectorAll('[data-favorite-commerce]').forEach(button => {
+            button.addEventListener('click', () => {
+                showSection('home');
+                openCommerce(button.dataset.favoriteCommerce);
+            });
+        });
+
+        container.querySelectorAll('[data-favorite-remove]').forEach(button => {
+            button.addEventListener('click', () => {
+                toggleFavorite(button.dataset.favoriteRemove);
+            });
+        });
+    }
+
+    // Agregar o eliminar favorito
+    async function toggleFavorite(commerceId) {
+        const alreadyFavorite = isFavorite(commerceId);
+
+        try {
+            if (alreadyFavorite) {
+                await request(`/favorites/${commerceId}`, {
+                    method: 'DELETE'
+                });
+            } else {
+                await request('/favorites', {
+                    method: 'POST',
+                    body: JSON.stringify({ commerceId })
+                });
+            }
+
+            await loadFavorites();
+
+        } catch (error) {
+            alert(error.message);
+        }
     }
 
     // Abrir comercio
@@ -152,13 +374,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         currentCommerce = commerce;
 
-        $('#selected-commerce-name').textContent = commerce.name || 'Productos';
+        $('#selected-commerce-name').textContent =
+            commerce.name || 'Productos';
+
         $('#commerce-list').classList.add('d-none');
         $('#products-section').classList.remove('d-none');
 
         const container = $('#product-list');
 
-        container.innerHTML = '<p class="text-muted">Cargando productos...</p>';
+        container.innerHTML =
+            '<p class="text-muted">Cargando productos...</p>';
 
         try {
             const data = await request(`/products/commerce/${id}`);
@@ -189,11 +414,14 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="col-md-6 col-xl-4">
                 <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
                     ${product.image
-                        ? `<img src="${product.image}" class="card-img-top" style="height:170px;object-fit:cover" alt="">`
+                        ? `<img src="${product.image}" class="card-img-top"
+                            style="height:170px;object-fit:cover" alt="">`
                         : ''}
 
                     <div class="card-body">
-                        <h5 class="fw-bold">${product.name || 'Producto'}</h5>
+                        <h5 class="fw-bold">
+                            ${product.name || 'Producto'}
+                        </h5>
 
                         <p class="text-muted small">
                             ${product.description || ''}
@@ -203,7 +431,8 @@ document.addEventListener('DOMContentLoaded', () => {
                             ${money(product.price)}
                         </p>
 
-                        <button class="btn btn-primary w-100"
+                        <button
+                            class="btn btn-primary w-100"
                             data-product-id="${product._id}">
                             <i class="bi bi-cart-plus"></i>
                             Agregar al carrito
@@ -253,7 +482,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
             $('#cart-count').textContent = count;
         } catch (error) {
-            console.error('No se pudo consultar el carrito:', error.message);
+            console.error(
+                'No se pudo consultar el carrito:',
+                error.message
+            );
         }
     }
 
@@ -261,7 +493,8 @@ document.addEventListener('DOMContentLoaded', () => {
     async function loadCart() {
         const container = $('#cart-content');
 
-        container.innerHTML = '<p class="text-muted">Cargando carrito...</p>';
+        container.innerHTML =
+            '<p class="text-muted">Cargando carrito...</p>';
 
         try {
             const data = await request('/cart');
@@ -329,12 +562,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="text-end mt-3">
                         <h5>Total: ${money(total)}</h5>
 
-                        <button id="clear-cart"
+                        <button
+                            id="clear-cart"
                             class="btn btn-outline-danger me-2">
                             Vaciar carrito
                         </button>
 
-                        <button id="checkout-button"
+                        <button
+                            id="checkout-button"
                             class="btn btn-primary">
                             Continuar compra
                         </button>
@@ -344,7 +579,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
             container.querySelectorAll('[data-quantity-id]').forEach(input => {
                 input.addEventListener('change', () => {
-                    updateCartItem(input.dataset.quantityId, input.value);
+                    updateCartItem(
+                        input.dataset.quantityId,
+                        input.value
+                    );
                 });
             });
 
@@ -417,7 +655,8 @@ document.addEventListener('DOMContentLoaded', () => {
     async function loadAddresses() {
         const container = $('#addresses-content');
 
-        container.innerHTML = '<p class="text-muted">Cargando direcciones...</p>';
+        container.innerHTML =
+            '<p class="text-muted">Cargando direcciones...</p>';
 
         try {
             const data = await request('/addresses');
@@ -438,7 +677,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         ${address.label || 'Dirección'}
                     </h6>
 
-                    <p class="mb-1">${address.street || ''}</p>
+                    <p class="mb-1">
+                        ${address.street || ''}
+                    </p>
 
                     <p class="text-muted mb-0">
                         ${address.city || ''}
@@ -551,7 +792,8 @@ document.addEventListener('DOMContentLoaded', () => {
     async function loadOrders() {
         const container = $('#orders-content');
 
-        container.innerHTML = '<p class="text-muted">Cargando pedidos...</p>';
+        container.innerHTML =
+            '<p class="text-muted">Cargando pedidos...</p>';
 
         try {
             const data = await request('/orders/my');
@@ -747,4 +989,5 @@ document.addEventListener('DOMContentLoaded', () => {
     // Inicialización
     loadCommerces();
     loadCartCount();
+    loadFavorites();
 });

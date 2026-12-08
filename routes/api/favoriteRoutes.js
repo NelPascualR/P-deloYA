@@ -3,10 +3,11 @@ const express = require('express');
 const router = express.Router();
 
 const favoriteController = require('../../controllers/favoriteController');
-const { authenticate } = require('../../middlewares/auth');
+const { authenticate, authorize } = require('../../middlewares/auth');
 
-// Todas las rutas requieren iniciar sesión
+// Todas las rutas requieren autenticación y rol Client
 router.use(authenticate);
+router.use(authorize('Client'));
 
 // Consultar mis comercios favoritos
 router.get(

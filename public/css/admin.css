@@ -1,3 +1,4 @@
+
 /* ==========================================
    PANEL DE ADMINISTRACIÓN
 ========================================== */
@@ -367,14 +368,16 @@
 /* TARJETAS GENERADAS POR JAVASCRIPT */
 
 .admin-layout #deliveriesList,
-.admin-layout #pendingCommercesList {
+.admin-layout #pendingCommercesList,
+.admin-layout #managedCommercesList {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 15px;
 }
 
 .admin-layout #deliveriesList > .card,
-.admin-layout #pendingCommercesList > .card {
+.admin-layout #pendingCommercesList > .card,
+.admin-layout #managedCommercesList > .card {
     height: 100%;
     margin: 0 !important;
     overflow: hidden;
@@ -385,31 +388,37 @@
 }
 
 .admin-layout #deliveriesList .card-body,
-.admin-layout #pendingCommercesList .card-body {
+.admin-layout #pendingCommercesList .card-body,
+.admin-layout #managedCommercesList .card-body {
     padding: 19px;
 }
 
 .admin-layout #deliveriesList .card-title,
-.admin-layout #pendingCommercesList .card-title {
+.admin-layout #pendingCommercesList .card-title,
+.admin-layout #managedCommercesList .card-title {
     color: var(--admin-text);
     font-size: 15px;
     font-weight: 800;
 }
 
 .admin-layout #deliveriesList p,
-.admin-layout #pendingCommercesList p {
+.admin-layout #pendingCommercesList p,
+.admin-layout #managedCommercesList p {
     color: var(--admin-muted);
     font-size: 12px;
+    overflow-wrap: anywhere;
 }
 
-.admin-layout #deliveriesList .badge {
+.admin-layout #deliveriesList .badge,
+.admin-layout #managedCommercesList .badge {
     padding: 7px 10px;
     border-radius: 20px;
     font-size: 10px;
 }
 
 .admin-layout #deliveriesList .btn,
-.admin-layout #pendingCommercesList .btn {
+.admin-layout #pendingCommercesList .btn,
+.admin-layout #managedCommercesList .btn {
     padding: 8px 11px;
     border-radius: 7px;
     font-size: 10px;
@@ -417,12 +426,279 @@
 }
 
 .admin-layout #deliveriesList .btn-danger,
-.admin-layout #pendingCommercesList .btn-danger {
+.admin-layout #pendingCommercesList .btn-danger,
+.admin-layout #managedCommercesList .btn-danger {
     color: #ffffff;
 }
 
 .admin-layout #deliveriesList .btn:disabled {
     opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* GESTIÓN DE COMERCIOS */
+
+.admin-commerce-toolbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.admin-commerce-toolbar > div {
+    width: 100%;
+    max-width: 320px;
+}
+
+.admin-commerce-toolbar label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--admin-text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.admin-commerce-toolbar select {
+    min-height: 43px;
+    border: 1px solid var(--admin-border);
+    border-radius: 9px;
+    color: var(--admin-text);
+    font-size: 12px;
+    box-shadow: none;
+}
+
+.admin-commerce-toolbar select:focus {
+    border-color: var(--admin-primary-dark);
+    box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.16);
+}
+
+.admin-managed-commerce-card {
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.admin-managed-commerce-card:hover {
+    border-color: #cbdcb8 !important;
+    transform: translateY(-2px);
+}
+
+.admin-managed-commerce-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.admin-managed-commerce-header .card-title {
+    margin-bottom: 6px;
+}
+
+.admin-managed-commerce-header .badge {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.admin-managed-commerce-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 14px;
+    margin-top: 14px;
+    border-top: 1px solid var(--admin-border);
+}
+
+.admin-managed-commerce-actions .btn {
+    flex: 0 1 auto;
+}
+
+
+/* MENSAJES */
+
+.admin-layout #adminMessage:empty,
+.admin-layout #managedCommercesMessage:empty,
+.admin-layout #editCommerceMessage:empty {
+    display: none;
+}
+
+.admin-layout #adminMessage,
+.admin-layout #managedCommercesMessage,
+.admin-layout #editCommerceMessage {
+    font-size: 12px;
+    border-radius: 9px;
+}
+
+
+/* VENTANA DE EDICIÓN DE COMERCIO */
+
+.admin-edit-dialog {
+    width: min(680px, calc(100% - 30px));
+    max-width: 680px;
+    max-height: min(90vh, 850px);
+    padding: 0;
+    overflow: auto;
+    border: 1px solid var(--admin-border);
+    border-radius: 17px;
+    background: #ffffff;
+    color: var(--admin-text);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.22);
+}
+
+.admin-edit-dialog::backdrop {
+    background: rgba(15, 27, 21, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+.admin-edit-dialog-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 24px 27px 19px;
+    border-bottom: 1px solid var(--admin-border);
+    background: #ffffff;
+}
+
+.admin-edit-dialog-header h2 {
+    margin: 0 0 6px;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.admin-edit-dialog-header p {
+    margin: 0;
+    color: var(--admin-muted);
+    font-size: 12px;
+}
+
+.admin-dialog-close {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--admin-border);
+    border-radius: 9px;
+    background: #ffffff;
+    color: var(--admin-muted);
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.admin-dialog-close:hover {
+    background: #fff1f1;
+    border-color: #f0caca;
+    color: #c03939;
+}
+
+.admin-edit-dialog form {
+    padding: 23px 27px 26px;
+}
+
+.admin-edit-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.admin-edit-field {
+    min-width: 0;
+}
+
+.admin-edit-field-full {
+    grid-column: 1 / -1;
+}
+
+.admin-edit-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--admin-text);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.admin-edit-field input,
+.admin-edit-field textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid var(--admin-border);
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: var(--admin-text);
+    font-family: inherit;
+    font-size: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-edit-field textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.admin-edit-field input:focus,
+.admin-edit-field textarea:focus {
+    border-color: var(--admin-primary-dark);
+    box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.16);
+}
+
+.admin-edit-field input::placeholder,
+.admin-edit-field textarea::placeholder {
+    color: #a0aaa3;
+}
+
+.admin-edit-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 17px;
+    border-top: 1px solid var(--admin-border);
+}
+
+.admin-dialog-cancel,
+.admin-dialog-save {
+    min-height: 40px;
+    padding: 0 17px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.admin-dialog-cancel {
+    border: 1px solid var(--admin-border);
+    background: #ffffff;
+    color: var(--admin-text);
+}
+
+.admin-dialog-cancel:hover {
+    background: #f3f5f3;
+}
+
+.admin-dialog-save {
+    border: 1px solid var(--admin-primary-dark);
+    background: var(--admin-primary);
+    color: #26351b;
+}
+
+.admin-dialog-save:hover {
+    background: var(--admin-primary-dark);
+    color: #ffffff;
+}
+
+.admin-dialog-save:disabled {
+    opacity: 0.6;
     cursor: not-allowed;
 }
 
@@ -451,18 +727,6 @@
 }
 
 
-/* MENSAJES */
-
-.admin-layout #adminMessage:empty {
-    display: none;
-}
-
-.admin-layout #adminMessage {
-    font-size: 12px;
-    border-radius: 9px;
-}
-
-
 /* PIE DE PÁGINA */
 
 .admin-footer {
@@ -476,22 +740,28 @@
 }
 
 
-
-/* DISEÑO RESPONSIVE DEL ADMINISTRADOR */
+/* DISEÑO RESPONSIVE */
 
 @media (max-width: 1100px) {
-    .admin-sidebar { width: 220px; }
+    .admin-sidebar {
+        width: 220px;
+    }
+
     .admin-main {
         width: calc(100% - 220px);
         padding: 30px 25px 22px;
     }
+
     .admin-stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 700px) {
-    .admin-layout { display: block; }
+    .admin-layout {
+        display: block;
+    }
+
     .admin-sidebar {
         position: relative;
         width: 100%;
@@ -499,56 +769,132 @@
         min-height: auto;
         padding: 16px;
     }
-    .admin-brand { margin-bottom: 17px; }
+
+    .admin-brand {
+        margin-bottom: 17px;
+    }
+
     .admin-nav-label,
-    .admin-sidebar-footer { display: none; }
+    .admin-sidebar-footer {
+        display: none;
+    }
+
     .admin-navigation {
         flex-direction: row;
         flex-wrap: wrap;
         gap: 7px;
     }
+
     .admin-nav-link {
         min-height: 38px;
         padding: 0 10px;
         font-size: 11px;
     }
-    .admin-nav-icon { font-size: 15px; }
+
+    .admin-nav-icon {
+        font-size: 15px;
+    }
+
     .admin-main {
         width: 100%;
         padding: 25px 16px;
     }
+
     .admin-topbar {
         align-items: flex-start;
         flex-direction: column;
         margin-bottom: 29px;
     }
-    .admin-topbar h1 { font-size: 24px; }
-    .admin-logout-button { align-self: flex-start; }
-    .admin-stats-grid { gap: 10px; }
-    .admin-stat-card { padding: 15px; }
-    .admin-stat-card h3 { font-size: 25px; }
+
+    .admin-topbar h1 {
+        font-size: 24px;
+    }
+
+    .admin-logout-button {
+        align-self: flex-start;
+    }
+
+    .admin-stats-grid {
+        gap: 10px;
+    }
+
+    .admin-stat-card {
+        padding: 15px;
+    }
+
+    .admin-stat-card h3 {
+        font-size: 25px;
+    }
+
     .admin-stat-top {
         align-items: flex-start;
         flex-direction: column;
         margin-bottom: 13px;
     }
-    .admin-stat-label { font-size: 8px; }
+
+    .admin-stat-label {
+        font-size: 8px;
+    }
+
     .admin-card-heading {
         align-items: flex-start;
         flex-direction: column;
         padding: 19px;
     }
-    .admin-card-content { padding: 16px; }
+
+    .admin-card-content {
+        padding: 16px;
+    }
+
     .admin-layout #deliveriesList,
-    .admin-layout #pendingCommercesList {
+    .admin-layout #pendingCommercesList,
+    .admin-layout #managedCommercesList {
         grid-template-columns: 1fr;
     }
+
+    .admin-commerce-toolbar > div {
+        max-width: 100%;
+    }
+
+    .admin-managed-commerce-actions .btn {
+        flex: 1 1 auto;
+    }
+
+    .admin-edit-dialog-header {
+        padding: 20px 19px 16px;
+    }
+
+    .admin-edit-dialog form {
+        padding: 19px;
+    }
+
     .admin-footer {
         flex-direction: column;
         gap: 6px;
     }
 }
 
+@media (max-width: 480px) {
+    .admin-edit-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-edit-field-full {
+        grid-column: auto;
+    }
+
+    .admin-edit-dialog-actions {
+        flex-direction: column-reverse;
+    }
+
+    .admin-dialog-cancel,
+    .admin-dialog-save {
+        width: 100%;
+    }
+}
+
 @media (max-width: 380px) {
-    .admin-stats-grid { grid-template-columns: 1fr; }
+    .admin-stats-grid {
+        grid-template-columns: 1fr;
+    }
 }

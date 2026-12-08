@@ -14,7 +14,7 @@ router.use(authenticate);
 // Solo los administradores pueden acceder
 router.use(authorize(USER_ROLES.ADMIN));
 
-// Consultar estadísticas del dashboard
+// Estadísticas generales
 router.get(
     '/dashboard',
     adminController.getDashboard
@@ -26,40 +26,64 @@ router.get(
     adminController.getUsers
 );
 
-// Activar, suspender o cambiar estado de usuarios
+// Cambiar estado de usuarios
 router.put(
     '/users/:id/status',
     adminController.updateUserStatus
 );
 
-// Consultar repartidores y sus perfiles
+// Consultar repartidores
 router.get(
     '/deliveries',
     adminController.getDeliveries
 );
 
-// Cambiar disponibilidad de un repartidor
+// Editar información de un repartidor
+router.put(
+    '/deliveries/:id',
+    adminController.updateDelivery
+);
+
+// Cambiar disponibilidad de repartidores
 router.put(
     '/deliveries/:id/availability',
     adminController.updateDeliveryAvailability
 );
 
-// Eliminar un repartidor
+// Eliminar repartidor
 router.delete(
     '/deliveries/:id',
     adminController.deleteDelivery
 );
 
-// Consultar comercios pendientes de aprobación
+// Comercios pendientes de aprobación
 router.get(
     '/commerces/pending',
     adminController.getPendingCommerces
 );
 
-// Aprobar, rechazar o cambiar estado de comercios
+// Consultar comercios activos o inactivos
+router.get(
+    '/commerces',
+    adminController.getCommerces
+);
+
+// Editar información de un comercio
+router.put(
+    '/commerces/:id',
+    adminController.updateCommerce
+);
+
+// Aprobar, desactivar o reactivar comercio
 router.put(
     '/commerces/:id/status',
     adminController.updateCommerceStatus
+);
+
+// Eliminar comercio si no tiene pedidos registrados
+router.delete(
+    '/commerces/:id',
+    adminController.deleteCommerce
 );
 
 module.exports = router;

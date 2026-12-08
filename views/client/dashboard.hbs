@@ -20,6 +20,11 @@
                 <span>Inicio</span>
             </button>
 
+            <button class="client-nav-button" data-section="favorites">
+                <i class="bi bi-heart"></i>
+                <span>Mis favoritos</span>
+            </button>
+
             <button class="client-nav-button" data-section="cart">
                 <i class="bi bi-cart3"></i>
                 <span>Mi carrito</span>
@@ -124,6 +129,24 @@
                     <div id="product-list" class="row g-4"></div>
                 </div>
 
+            </section>
+
+            <section id="section-favorites" class="d-none client-inner-section">
+                <div class="client-section-heading">
+                    <div>
+                        <span class="client-section-eyebrow">TUS PREFERIDOS</span>
+                        <h3>Mis favoritos</h3>
+                        <p>Aquí encontrarás los comercios que has guardado.</p>
+                    </div>
+
+                    <div class="client-heading-icon">
+                        <i class="bi bi-heart"></i>
+                    </div>
+                </div>
+
+                <div id="favorites-content" class="row g-4">
+                    <div class="col-12 text-muted">Cargando favoritos...</div>
+                </div>
             </section>
 
             <section id="section-cart" class="d-none client-inner-section">

@@ -26,6 +26,7 @@ const registerCommerce = async (req, res, next) => {
             commerceName,
             commerceDescription,
             commerceType,
+            customCommerceType,
             commercePhone,
             commerceEmail,
             street,
@@ -49,10 +50,9 @@ const registerCommerce = async (req, res, next) => {
             });
         }
 
-        // Validar los datos del comercio
+        // Validar los datos obligatorios del comercio
         if (
             !commerceName ||
-            !commerceType ||
             !commercePhone ||
             !street ||
             !city ||
@@ -64,24 +64,78 @@ const registerCommerce = async (req, res, next) => {
             });
         }
 
-        if (!mongoose.Types.ObjectId.isValid(commerceType)) {
-            return res.status(400).json({
-                success: false,
-                message: 'El tipo de comercio seleccionado no es válido.'
-            });
-        }
+        // Resolver el tipo de comercio seleccionado
+        let type;
 
-        // Comprobar que el tipo de comercio esté activo
-        const type = await CommerceType.findOne({
-            _id: commerceType,
-            status: 'Active'
-        });
+        if (customCommerceType && customCommerceType.trim()) {
+            const normalizedCustomType = customCommerceType.trim();
 
-        if (!type) {
-            return res.status(400).json({
-                success: false,
-                message: 'El tipo de comercio seleccionado no está disponible.'
+            if (normalizedCustomType.length > 60) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'El tipo de comercio no puede superar los 60 caracteres.'
+                });
+            }
+
+            // Buscar un tipo personalizado existente, ignorando mayúsculas y minúsculas
+            type = await CommerceType.findOne({
+                name: {
+                    $regex: `^${normalizedCustomType.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`,
+                    $options: 'i'
+                }
             });
+
+            // Crear el tipo personalizado si todavía no existe
+            if (!type) {
+                try {
+                    type = await CommerceType.create({
+                        name: normalizedCustomType,
+                        description: `Tipo de comercio personalizado: ${normalizedCustomType}`,
+                        icon: 'store',
+                        status: 'Active'
+                    });
+                } catch (error) {
+                    // Si otro registro creó el mismo tipo simultáneamente, reutilizarlo
+                    if (error.code === 11000) {
+                        type = await CommerceType.findOne({
+                            name: {
+                                $regex: `^${normalizedCustomType.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`,
+                                $options: 'i'
+                            }
+                        });
+                    } else {
+                        throw error;
+                    }
+                }
+            }
+
+            if (!type || type.status !== 'Active') {
+                return res.status(400).json({
+                    success: false,
+                    message: 'No se pudo registrar el tipo de comercio personalizado.'
+                });
+            }
+
+        } else {
+            // Validar el identificador del tipo existente
+            if (!commerceType || !mongoose.Types.ObjectId.isValid(commerceType)) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'Selecciona un tipo de comercio válido.'
+                });
+            }
+
+            type = await CommerceType.findOne({
+                _id: commerceType,
+                status: 'Active'
+            });
+
+            if (!type) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'El tipo de comercio seleccionado no está disponible.'
+                });
+            }
         }
 
         // Comprobar si el correo ya está registrado
@@ -114,7 +168,7 @@ const registerCommerce = async (req, res, next) => {
             owner: user._id,
             name: commerceName.trim(),
             description: commerceDescription || '',
-            type: commerceType,
+            type: type._id,
             phone: commercePhone.trim(),
             email: commerceEmail
                 ? commerceEmail.trim().toLowerCase()

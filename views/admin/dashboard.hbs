@@ -26,8 +26,13 @@
             </a>
 
             <a href="#commerces" class="admin-nav-link">
-                <span class="admin-nav-icon">▤</span>
-                Comercios
+                <span class="admin-nav-icon">◤</span>
+                Solicitudes de comercios
+            </a>
+
+            <a href="#commerceManagement" class="admin-nav-link">
+                <span class="admin-nav-icon">⚙</span>
+                Gestión de comercios
             </a>
         </nav>
 
@@ -82,7 +87,7 @@
 
                 <article class="admin-stat-card">
                     <div class="admin-stat-top">
-                        <span class="admin-stat-icon icon-commerce">▤</span>
+                        <span class="admin-stat-icon icon-commerce">◤</span>
                         <span class="admin-stat-label">COMERCIOS</span>
                     </div>
                     <h3 id="activeCommerces">0</h3>
@@ -169,12 +174,12 @@
 
         </section>
 
-        <!-- Gestión de comercios -->
+        <!-- Solicitudes de comercios -->
         <section id="commerces" class="admin-section admin-content-card">
 
             <div class="admin-card-heading">
                 <div>
-                    <span class="admin-eyebrow">GESTIÓN COMERCIAL</span>
+                    <span class="admin-eyebrow">SOLICITUDES DE REGISTRO</span>
                     <h2>Comercios pendientes</h2>
                     <p>Revisa las solicitudes de registro y administra su aprobación.</p>
                 </div>
@@ -195,6 +200,261 @@
             </div>
 
         </section>
+
+        <!-- Administración de comercios activos e inactivos -->
+        <section id="commerceManagement" class="admin-section admin-content-card">
+
+            <div class="admin-card-heading">
+                <div>
+                    <span class="admin-eyebrow">CONTROL DE NEGOCIOS</span>
+                    <h2>Gestión de comercios</h2>
+                    <p>Consulta, modifica y administra los comercios registrados en PídeloYA.</p>
+                </div>
+
+                <button id="refreshManagedCommerces" class="admin-refresh-button">
+                    ↻ Actualizar
+                </button>
+            </div>
+
+            <div class="admin-card-content">
+
+                <div class="admin-commerce-toolbar">
+                    <div>
+                        <label for="commerceStatusFilter">Estado de los comercios</label>
+                        <select id="commerceStatusFilter" class="form-select">
+                            <option value="Active">Comercios activos</option>
+                            <option value="Inactive">Comercios inactivos</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="managedCommercesMessage"></div>
+
+                <div id="managedCommercesList">
+                    <p class="text-muted">Cargando comercios...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Ventana para editar un comercio -->
+        <dialog id="editCommerceDialog" class="admin-edit-dialog">
+
+            <div class="admin-edit-dialog-header">
+                <div>
+                    <span class="admin-eyebrow">GESTIÓN COMERCIAL</span>
+                    <h2>Editar comercio</h2>
+                    <p>Modifica la información del negocio seleccionado.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="closeEditCommerce"
+                    class="admin-dialog-close"
+                    aria-label="Cerrar">
+                    ×
+                </button>
+            </div>
+
+            <form id="editCommerceForm">
+
+                <input type="hidden" id="editCommerceId">
+
+                <div class="admin-edit-form-grid">
+
+                    <div class="admin-edit-field admin-edit-field-full">
+                        <label for="editCommerceName">Nombre del comercio</label>
+                        <input
+                            type="text"
+                            id="editCommerceName"
+                            maxlength="100"
+                            required>
+                    </div>
+
+                    <div class="admin-edit-field admin-edit-field-full">
+                        <label for="editCommerceDescription">Descripción</label>
+                        <textarea
+                            id="editCommerceDescription"
+                            rows="3"
+                            maxlength="500"></textarea>
+                    </div>
+
+                    <div class="admin-edit-field">
+                        <label for="editCommercePhone">Teléfono</label>
+                        <input
+                            type="tel"
+                            id="editCommercePhone"
+                            maxlength="20">
+                    </div>
+
+                    <div class="admin-edit-field">
+                        <label for="editCommerceEmail">Correo del comercio</label>
+                        <input
+                            type="email"
+                            id="editCommerceEmail"
+                            maxlength="120">
+                    </div>
+
+                    <div class="admin-edit-field">
+                        <label for="editCommerceStreet">Calle</label>
+                        <input
+                            type="text"
+                            id="editCommerceStreet"
+                            maxlength="150">
+                    </div>
+
+                    <div class="admin-edit-field">
+                        <label for="editCommerceSector">Sector</label>
+                        <input
+                            type="text"
+                            id="editCommerceSector"
+                            maxlength="100">
+                    </div>
+
+                    <div class="admin-edit-field">
+                        <label for="editCommerceCity">Ciudad</label>
+                        <input
+                            type="text"
+                            id="editCommerceCity"
+                            maxlength="100">
+                    </div>
+
+                    <div class="admin-edit-field">
+                        <label for="editCommerceProvince">Provincia</label>
+                        <input
+                            type="text"
+                            id="editCommerceProvince"
+                            maxlength="100">
+                    </div>
+
+                    <div class="admin-edit-field admin-edit-field-full">
+                        <label for="editCommerceReference">Referencia de dirección</label>
+                        <input
+                            type="text"
+                            id="editCommerceReference"
+                            maxlength="200">
+                    </div>
+
+                </div>
+
+                <div id="editCommerceMessage"></div>
+
+                <div class="admin-edit-dialog-actions">
+                    <button
+                        type="button"
+                        id="cancelEditCommerce"
+                        class="admin-dialog-cancel">
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="saveCommerceChanges"
+                        class="admin-dialog-save">
+                        Guardar cambios
+                    </button>
+                </div>
+
+            </form>
+
+        </dialog>
+
+        <!-- Ventana para editar un repartidor -->
+        <dialog id="editDeliveryDialog" class="admin-edit-dialog">
+
+            <div class="admin-edit-dialog-header">
+                <div>
+                    <span class="admin-eyebrow">GESTIÓN DE PERSONAL</span>
+                    <h2>Editar repartidor</h2>
+                    <p>Actualiza la información personal y del vehículo.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="closeEditDelivery"
+                    class="admin-dialog-close"
+                    aria-label="Cerrar">
+                    ×
+                </button>
+            </div>
+
+            <form id="editDeliveryForm">
+
+                <input type="hidden" id="editDeliveryId">
+
+                <div class="admin-edit-form-grid">
+
+                    <div class="admin-edit-field">
+                        <label for="editDeliveryName">Nombre completo</label>
+                        <input
+                            type="text"
+                            id="editDeliveryName"
+                            maxlength="100"
+                            required>
+                    </div>
+
+                    <div class="admin-edit-field">
+                        <label for="editDeliveryEmail">Correo electrónico</label>
+                        <input
+                            type="email"
+                            id="editDeliveryEmail"
+                            maxlength="120"
+                            required>
+                    </div>
+
+                    <div class="admin-edit-field">
+                        <label for="editDeliveryPhone">Teléfono</label>
+                        <input
+                            type="tel"
+                            id="editDeliveryPhone"
+                            maxlength="20">
+                    </div>
+
+                    <div class="admin-edit-field">
+                        <label for="editDeliveryVehicleType">Tipo de vehículo</label>
+                        <select id="editDeliveryVehicleType" required>
+                            <option value="Motorcycle">Motocicleta</option>
+                            <option value="Bicycle">Bicicleta</option>
+                            <option value="Car">Automóvil</option>
+                            <option value="Other">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-edit-field admin-edit-field-full">
+                        <label for="editDeliveryVehicleDescription">
+                            Descripción del vehículo
+                        </label>
+                        <textarea
+                            id="editDeliveryVehicleDescription"
+                            rows="2"
+                            maxlength="120"
+                            placeholder="Ej. Motocicleta negra, placa..."></textarea>
+                    </div>
+
+                </div>
+
+                <div id="editDeliveryMessage"></div>
+
+                <div class="admin-edit-dialog-actions">
+                    <button
+                        type="button"
+                        id="cancelEditDelivery"
+                        class="admin-dialog-cancel">
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="saveDeliveryChanges"
+                        class="admin-dialog-save">
+                        Guardar cambios
+                    </button>
+                </div>
+
+            </form>
+
+        </dialog>
 
         <footer class="admin-footer">
             <span>PídeloYA · Panel de administración</span>

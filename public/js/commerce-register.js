@@ -2,14 +2,33 @@
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('commerceRegisterForm');
     const typeSelect = document.getElementById('commerceType');
+    const customTypeGroup = document.getElementById('customCommerceTypeGroup');
+    const customTypeInput = document.getElementById('customCommerceType');
     const message = document.getElementById('commerceRegisterMessage');
     const submitButton = document.getElementById('commerceRegisterButton');
+
+    const CUSTOM_TYPE_VALUE = 'custom';
 
     const showMessage = (text, type = 'error') => {
         message.textContent = text;
         message.hidden = false;
         message.className = `login-message ${type}`;
     };
+
+    // Mostrar u ocultar el campo de tipo personalizado
+    const toggleCustomCommerceType = () => {
+        const isCustomType = typeSelect.value === CUSTOM_TYPE_VALUE;
+
+        customTypeGroup.hidden = !isCustomType;
+        customTypeInput.disabled = !isCustomType;
+        customTypeInput.required = isCustomType;
+
+        if (!isCustomType) {
+            customTypeInput.value = '';
+        }
+    };
+
+    typeSelect.addEventListener('change', toggleCustomCommerceType);
 
     // Cargar los tipos de comercio disponibles
     const loadCommerceTypes = async () => {
@@ -34,6 +53,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 option.textContent = type.name;
                 typeSelect.appendChild(option);
             });
+
+            const customOption = document.createElement('option');
+            customOption.value = CUSTOM_TYPE_VALUE;
+            customOption.textContent = 'Otro (especificar)';
+            typeSelect.appendChild(customOption);
+
+            toggleCustomCommerceType();
 
         } catch (error) {
             typeSelect.innerHTML = '<option value="">Error al cargar los tipos</option>';
@@ -60,6 +86,21 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        const isCustomType = typeSelect.value === CUSTOM_TYPE_VALUE;
+        const customCommerceType = customTypeInput.value.trim();
+
+        if (isCustomType && !customCommerceType) {
+            showMessage('Especifica el tipo de tu negocio.');
+            customTypeInput.focus();
+            return;
+        }
+
+        if (isCustomType && customCommerceType.length > 60) {
+            showMessage('El tipo de comercio no puede superar los 60 caracteres.');
+            customTypeInput.focus();
+            return;
+        }
+
         const formData = new FormData(form);
 
         const data = {
@@ -68,7 +109,8 @@ document.addEventListener('DOMContentLoaded', () => {
             ownerPassword: ownerPassword,
             commerceName: formData.get('commerceName').trim(),
             commerceDescription: formData.get('commerceDescription').trim(),
-            commerceType: formData.get('commerceType'),
+            commerceType: isCustomType ? '' : typeSelect.value,
+            customCommerceType: isCustomType ? customCommerceType : '',
             commercePhone: formData.get('commercePhone').trim(),
             commerceEmail: formData.get('commerceEmail').trim(),
             street: formData.get('street').trim(),
@@ -98,11 +140,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             form.reset();
+            toggleCustomCommerceType();
 
-            showMessage(
-                result.message,
-                'success'
-            );
+            showMessage(result.message, 'success');
 
         } catch (error) {
             showMessage(error.message);
