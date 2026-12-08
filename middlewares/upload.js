@@ -4,19 +4,16 @@ const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
 
-const uploadDirectory = path.join(
-    __dirname,
-    '..',
-    'public',
-    'uploads'
+const uploadDirectory = path.resolve(
+    process.env.UPLOAD_DIR || path.join(__dirname, '..', 'public', 'uploads')
 );
 
-// Crear la carpeta si todavía no existe
+// Crear la carpeta de almacenamiento si no existe.
 if (!fs.existsSync(uploadDirectory)) {
     fs.mkdirSync(uploadDirectory, { recursive: true });
 }
 
-// Configurar almacenamiento
+// Configurar almacenamiento.
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
         cb(null, uploadDirectory);
@@ -24,13 +21,14 @@ const storage = multer.diskStorage({
 
     filename: (req, file, cb) => {
         const extension = path.extname(file.originalname).toLowerCase();
+
         const uniqueName = `${Date.now()}-${crypto.randomBytes(8).toString('hex')}${extension}`;
 
         cb(null, uniqueName);
     }
 });
 
-// Permitir únicamente imágenes
+// Permitir únicamente imágenes.
 const fileFilter = (req, file, cb) => {
     const allowedTypes = [
         'image/jpeg',
@@ -45,7 +43,7 @@ const fileFilter = (req, file, cb) => {
     cb(new Error('Formato no permitido. Utiliza JPG, PNG o WEBP.'));
 };
 
-// Configuración general de Multer
+// Configuración general de Multer.
 const upload = multer({
     storage,
     fileFilter,
