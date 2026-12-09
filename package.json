@@ -1,3 +1,4 @@
+
 {
   "name": "pideloya",
   "version": "1.0.0",
@@ -5,7 +6,11 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "start:web": "node server-web.js",
+    "start:api": "node server-api.js",
     "dev": "node --watch server.js",
+    "dev:web": "node --watch server-web.js",
+    "dev:api": "node --watch server-api.js",
     "audit": "npm audit"
   },
   "keywords": [
