@@ -1,4 +1,3 @@
-
 {
   "name": "pideloya",
   "version": "1.0.0",
@@ -11,7 +10,8 @@
     "dev": "node --watch server.js",
     "dev:web": "node --watch server-web.js",
     "dev:api": "node --watch server-api.js",
-    "audit": "npm audit"
+    "audit": "npm audit",
+    "test": "node --test"
   },
   "keywords": [
     "pideloya",

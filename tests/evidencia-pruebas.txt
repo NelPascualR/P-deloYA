@@ -1,0 +1,28 @@
+
+> pideloya@1.0.0 test
+> node --test
+
+✔ Rechaza una solicitud sin token (1.6956ms)
+✔ Rechaza un encabezado de autorización incorrecto (0.2094ms)
+✔ Rechaza un token inválido (0.3673ms)
+✔ Rechaza un token vencido (6.6486ms)
+✔ Acepta un token válido (1.2481ms)
+✔ Rechaza el acceso cuando no existe usuario autenticado (0.3747ms)
+✔ Rechaza un usuario con rol no autorizado (0.2575ms)
+✔ Permite el acceso cuando el rol está autorizado (0.2597ms)
+✔ Permite cualquiera de los roles autorizados (0.2988ms)
+✔ Acepta un registro con datos válidos (7.1295ms)
+✔ Rechaza un registro sin nombre (1.8226ms)
+✔ Rechaza un correo electrónico inválido (1.5124ms)
+✔ Rechaza una contraseña menor de ocho caracteres (0.6734ms)
+✔ Acepta un inicio de sesión con datos válidos (0.6256ms)
+✔ Rechaza un inicio de sesión sin contraseña (0.4738ms)
+✔ Normaliza el correo electrónico a minúsculas (0.5339ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 427.0206
